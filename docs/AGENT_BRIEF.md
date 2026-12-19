@@ -15,7 +15,8 @@ This is a one-hour hackathon build. Speed matters, but the order and the checks 
 1. `docs/scope.md` (story, user, rule list, sample data spec)
 2. `docs/implementation-guide.md` (build order, "done when" checks, cut order)
 3. `data/source_texts/SOURCES.md` (which tax files exist, their dates, current or superseded)
-4. `data/source_texts/md/` (the tax texts you extract rules from)
+4. `data/source_texts/md/` and `source_texts/json/` (supplied tax texts and targeted extractions)
+5. The corresponding official PDF when available; the PDF is authoritative
 
 ## 3. How to work
 
@@ -47,14 +48,14 @@ These four are never cut, even when time runs short.
 
 Tax content is the highest-risk part of this project. Follow these rules exactly.
 
-- Extract rules only from files in `data/source_texts/md/`. Never fill a rule from memory or general knowledge.
+- Extract rules only from supplied Markdown sources and explicitly scoped JSON extractions. Never fill a rule from memory or general knowledge.
 - If a rule on the list in `docs/scope.md` is not in the files, list it as a **gap**. Do not guess it, and do not drop it silently.
-- Every rule entry must contain: plain-language text, a **verbatim quote**, source file, page or section reference, URL if known, effective date, version, and status.
+- Every rule entry must contain: plain-language text, source file, page or section reference, URL if known, effective date, version, and status. Use a verbatim quote where the source provides one; clearly label extracted summaries as non-verbatim and require confirmation against the official PDF.
 - Status is always `needs confirmation`. **Never set a rule to `verified`.** Only the owner does that, after checking the PDF.
 - If two sources disagree, create **separate entries** and set a conflict flag. Do not choose one. The small-company threshold is expected to conflict (one source with a lower turnover figure, another with a higher turnover figure plus a fixed-assets limit). The conflict drives the "confirm with the tax office" state.
 - The Markdown files are machine conversions of PDFs and may contain errors. The PDFs are the authority. If a table looks broken, a number looks garbled, or a figure looks inconsistent with another source, flag it to me. Do not use it.
 - If `SOURCES.md` marks a file as superseded, do not extract from it except to record the conflict.
-- After extraction, write `scripts/check_quotes.py` to confirm every quote appears in the cited file and page or section. Run it and fix failures. Then produce a review table (rule, quote, source, page, status) for me to check.
+- After extraction, write `scripts/check_quotes.py` to confirm every quote or clearly identified summary appears in its cited source file and section or extraction key. Run it and fix failures. Then produce a review table (rule, quote or summary, source, page, status) for me to check.
 - Do not state a tax figure in any prompt, UI string, or message unless it comes from a stored rule or from the estimator.
 
 ## 7. Behavior of the agent you build
@@ -107,7 +108,7 @@ Ask me. For anything involving a tax rule, a number, an office, or a translation
 Do not build anything yet. Do this and stop:
 
 1. Read the files in section 2.
-2. List each file in `data/source_texts/md/`: title, issuer, date, what it covers, and whether it has page markers or only section headings.
+2. List each file in `data/source_texts/md/` and `source_texts/json/`: title, issuer, date, what it covers, and whether it has page markers, section headings, or extraction keys.
 3. Flag any conversion problems you can see (broken tables, garbled numbers, missing sections).
 4. Tell me which of the 20 rules in `docs/scope.md` you can find and which are gaps.
 5. Give me your build plan, following the guide's step order.

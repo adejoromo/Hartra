@@ -94,16 +94,25 @@
     <p id="daily-check-status" class="status" role="status"></p>
     <div id="agent-summary" class="card hidden">
       <h3 data-i="sync.agent_summary"></h3>
-      <pre id="agent-text"></pre>
+      <div id="agent-text" class="markdown-content"></div>
+      <div id="summary-next-actions" class="summary-actions">
+        <h4 data-i="sync.next_steps"></h4>
+        <p data-i="sync.next_steps_help"></p>
+        <div class="summary-action-buttons">
+          <button type="button" class="secondary" data-tab="flagged" data-i="sync.open_flagged"></button>
+          <button type="button" class="secondary" data-tab="transactions" data-i="sync.open_transactions"></button>
+          <button type="button" class="secondary" data-tab="approval" data-i="sync.open_approval"></button>
+        </div>
+      </div>
     </div>
   </dialog>
 
   <nav>
-    <button data-tab="sync" class="on" data-i="tab.sync"></button>
-    <button data-tab="transactions" data-i="tab.transactions"></button>
-    <button data-tab="flagged" data-i="tab.flagged"></button>
-    <button data-tab="estimate" data-i="tab.estimate"></button>
-    <button data-tab="approval" data-i="tab.approval"></button>
+    <button data-tab="sync" class="on"><span class="nav-label-full" data-i="tab.sync"></span><span class="nav-label-compact" data-i="tab.sync.compact"></span></button>
+    <button data-tab="transactions"><span class="nav-label-full" data-i="tab.transactions"></span><span class="nav-label-compact" data-i="tab.transactions.compact"></span></button>
+    <button data-tab="flagged"><span class="nav-label-full" data-i="tab.flagged"></span><span class="nav-label-compact" data-i="tab.flagged.compact"></span></button>
+    <button data-tab="estimate"><span class="nav-label-full" data-i="tab.estimate"></span><span class="nav-label-compact" data-i="tab.estimate.compact"></span></button>
+    <button data-tab="approval"><span class="nav-label-full" data-i="tab.approval"></span><span class="nav-label-compact" data-i="tab.approval.compact"></span></button>
   </nav>
   <script src="/static/app.js"></script>
 </body>

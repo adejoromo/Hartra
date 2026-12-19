@@ -2,8 +2,9 @@
 
 Given a topic or a question, returns the matching stored rules with their citations, flags
 any conflict, and lists the rules that are gaps for that topic. Every rule returned carries
-its source file, section, effective date, version and verbatim quote. Nothing here states
-a tax rule from memory: it only reads the rules table and the seed's gap list.
+its source file, section, effective date, version and source quote or clearly identified
+extraction summary. Nothing here states a tax rule from memory: it only reads the rules
+table and the seed's gap list.
 """
 import re
 

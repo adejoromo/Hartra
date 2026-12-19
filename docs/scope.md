@@ -43,16 +43,16 @@ Limited company registered with the CAC. If the source texts only cover companie
 
 **Receipt limit:** ₦100,000 (owner-approved demo setting; Hartra's receipt reminder threshold, not a legal requirement; simulated)
 
-**Turnover target:** ₦72,900,000 (owner-approved demo figure for the simulated business, annualised from 3 months of sample sales; to be re-checked against both thresholds once version A is sourced from the Nigeria Tax Act No. 7)
+**Turnover target:** ₦72,900,000 (owner-approved demo figure for the simulated business, annualised from 3 months of sample sales; compare against both sourced threshold versions, which remain subject to confirmation)
 
 **Fixed assets (demo):** ₦6,500,000 (owner-approved simulated figure for ovens, a mixer and display units; treated as the owner's stated figure, not read from any record)
 
 ## Rule list (20 candidates)
 
-The agent extracts these only from files in `data/source_texts/md/`. Any rule not found in the sources is logged as a gap, not filled from memory. Status is always "needs confirmation" until the owner verifies it against the PDF.
+The agent extracts these only from the supplied source files in `source_texts/md/` and `source_texts/json/`. Any rule not found in the sources is logged as a gap, not filled from memory. Status is always "needs confirmation" until the owner verifies it against the PDF.
 
 **A. Small business status**
-1. Small-company threshold, version A (₦50 million turnover)
+1. Small-company threshold, version A (Act No. 7: ₦50 million turnover and ₦250 million fixed-asset ceiling)
 2. Small-company threshold, version B (₦100 million turnover, fixed assets under ₦250 million)
 3. Professional services exclusion from the small business definition
 4. How turnover is measured (period and what income counts)
@@ -84,7 +84,8 @@ The agent extracts these only from files in `data/source_texts/md/`. Any rule no
 ## Notes on the rules
 
 * Rules 1 and 2 conflict and must be stored as two separate entries, both marked "needs confirmation". This drives the "confirm with the tax office" state.
-* Rules 5, 8, 9 and 20 may not exist in the sources. Drop them if they are not found.
+* Rules 5 and 20 may not exist in the sources. Drop them if they are not found.
+* Rule 13 remains a gap until an applicable source establishes the treatment of cash and undocumented payments.
 * Rules 18 and 19 feed the office router and must come from official sources.
 
 ## Non-negotiables

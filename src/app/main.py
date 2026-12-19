@@ -227,8 +227,10 @@ def create_app(db_path=db.ledger.DEFAULT_DB, categorizer_model=None, agent_model
                        audit=False)
         shown = present_estimate(raw)
         shown.pop("next_steps", None)  # instructions for the agent, not for the owner
-        rules = lookup_rules(conn, topic="small_business")
-        return {"estimate": shown, "rules": rules["rules"], "gaps": rules["gaps"],
+        rules = lookup_rules(conn)
+        estimate_rules = [r for r in rules["rules"] if r["rule_no"] in range(1, 14)]
+        estimate_gaps = [g for g in rules["gaps"] if g["rule_no"] in range(1, 14)]
+        return {"estimate": shown, "rules": estimate_rules, "gaps": estimate_gaps,
                 "has_conflict": rules["has_conflict"], "bank_data_simulated": True,
                 "needs_confirmation": rules["confirm_with_tax_office"]}
 

@@ -4,8 +4,8 @@ The model explains these numbers; it never calculates or invents them.
 
 Money is integer kobo. Threshold figures are not written in this file: they are read from
 the quote of the stored small-business rule, so every figure traces to a cited source.
-There is no tax rate in the rulebook (VAT rate is a gap; no income tax rate was found), so
-estimated_tax is None with a stated reason. It is never filled with an assumed rate.
+No applicable company income-tax rate is used by this estimator, so estimated_tax is None
+with a stated reason. VAT is a separate tax and its rate is not used as an income-tax rate.
 
 Threshold check states:
   likely qualifies | likely does not qualify | confirm with the tax office
@@ -29,8 +29,11 @@ CONFIRM = "confirm with the tax office"
 
 EXPENSE_SET = set(EXPENSE_CATEGORIES) | {"supplier_payment"}
 TURNOVER_RE = re.compile(r"turnover of N([\d,]+(?:\.\d+)?)", re.IGNORECASE)
-ASSETS_RE = re.compile(r"fixed assets (?:of )?(?:not more than|under|below) N([\d,]+(?:\.\d+)?)",
-                       re.IGNORECASE)
+ASSETS_RE = re.compile(
+    r"fixed assets (?:of )?(?:not more than|not exceeding|not to exceed|under|below) "
+    r"N([\d,]+(?:\.\d+)?)",
+    re.IGNORECASE,
+)
 THRESHOLD_RULE_NOS = (1, 2)
 
 
@@ -168,8 +171,8 @@ def estimate(conn, fixed_assets_kobo=None, actor="agent", save=True, audit=True)
         "expenses_by_category_kobo": by_category,
         "net_position_kobo": sales - expenses,
         "estimated_tax_kobo": None,
-        "estimated_tax_note": "No tax rate is stored in the rulebook (the VAT rate is a gap), "
-                              "so no tax amount is calculated.",
+        "estimated_tax_note": "Company income tax is not calculated; the stored VAT rate "
+                              "does not determine income tax.",
         "threshold": check,
         "completeness": completeness(conn, txs),
         "guidance_only": "Guidance only, not tax advice. Confirm with the tax office.",

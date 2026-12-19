@@ -16,14 +16,6 @@ def add(conn, i, amount_naira, direction="in", category="sale", source="bank",
         "category": category, "category_reason": "r", "confidence": 0.9})
 
 
-def version_a_rule(flag=0):
-    return {"id": "R1", "rule_no": 1, "title": "Version A (test fixture)", "text": "t",
-            "quote": "means a business that earns gross turnover of N50,000,000.00 or less",
-            "source_file": "test", "section": "test", "source_url": None,
-            "effective_date": "2025-06-26", "version": "test", "status": "needs confirmation",
-            "conflict_flag": flag, "confirm_with": "NRS"}
-
-
 class EstimatorTests(unittest.TestCase):
     def setUp(self):
         self.conn = db.connect(":memory:")
@@ -44,45 +36,50 @@ class EstimatorTests(unittest.TestCase):
         self.assertEqual(limits["turnover_limit_kobo"], 100_000_000 * NAIRA)
         self.assertEqual(limits["fixed_assets_limit_kobo"], 250_000_000 * NAIRA)
 
-    def test_demo_shape_lands_on_confirm_because_version_a_is_missing(self):
+    def test_version_a_threshold_comes_from_the_act_no_7_quote(self):
+        limits = est.parse_threshold(db.get_rule(self.conn, "R1"))
+        self.assertEqual(limits["turnover_limit_kobo"], 50_000_000 * NAIRA)
+        self.assertEqual(limits["fixed_assets_limit_kobo"], 250_000_000 * NAIRA)
+
+    def test_demo_shape_lands_on_confirm_because_threshold_versions_conflict(self):
         self.spread(72_900_000)
         out = est.estimate(self.conn, fixed_assets_kobo=0, save=False)
         self.assertEqual(out["threshold"]["state"], est.CONFIRM)
-        self.assertTrue(any("Rule 1" in r for r in out["threshold"]["reasons"]))
+        self.assertIn("Stored threshold rules conflict.", out["threshold"]["reasons"])
 
     def test_unknown_fixed_assets_forces_confirm(self):
-        db.insert_rule(self.conn, version_a_rule())
+        self.conn.execute("UPDATE rules SET conflict_flag = 0 WHERE rule_no IN (1, 2)")
         self.spread(10_000_000)
         out = est.estimate(self.conn, fixed_assets_kobo=None, save=False)
         self.assertEqual(out["threshold"]["state"], est.CONFIRM)
 
     def test_both_versions_clear_and_assets_known_qualifies(self):
-        db.insert_rule(self.conn, version_a_rule())
+        self.conn.execute("UPDATE rules SET conflict_flag = 0 WHERE rule_no IN (1, 2)")
         self.spread(10_000_000)
         out = est.estimate(self.conn, fixed_assets_kobo=1_000_000 * NAIRA, save=False)
         self.assertEqual(out["threshold"]["state"], est.QUALIFIES)
 
     def test_over_every_version_does_not_qualify(self):
-        db.insert_rule(self.conn, version_a_rule())
+        self.conn.execute("UPDATE rules SET conflict_flag = 0 WHERE rule_no IN (1, 2)")
         self.spread(400_000_000)
         out = est.estimate(self.conn, fixed_assets_kobo=0, save=False)
         self.assertEqual(out["threshold"]["state"], est.NOT_QUALIFY)
 
     def test_versions_that_disagree_give_confirm(self):
-        db.insert_rule(self.conn, version_a_rule())
+        self.conn.execute("UPDATE rules SET conflict_flag = 0 WHERE rule_no IN (1, 2)")
         self.spread(72_000_000)  # over the lower figure, within the higher
         out = est.estimate(self.conn, fixed_assets_kobo=0, save=False)
         self.assertEqual(out["threshold"]["state"], est.CONFIRM)
 
     def test_conflict_flag_forces_confirm(self):
-        db.insert_rule(self.conn, version_a_rule(flag=1))
+        self.conn.execute("UPDATE rules SET conflict_flag = 0 WHERE rule_no IN (1, 2)")
         self.conn.execute("UPDATE rules SET conflict_flag = 1 WHERE id = 'R2'")
         self.spread(10_000_000)
         out = est.estimate(self.conn, fixed_assets_kobo=0, save=False)
         self.assertEqual(out["threshold"]["state"], est.CONFIRM)
 
     def test_pending_answers_that_could_cross_the_limit_force_confirm(self):
-        db.insert_rule(self.conn, version_a_rule())
+        self.conn.execute("UPDATE rules SET conflict_flag = 0 WHERE rule_no IN (1, 2)")
         add(self.conn, "S1", 10_000_000, date="2026-10-01")
         add(self.conn, "P1", 3_000_000, category="ask_owner", date="2026-12-01")  # x4 crosses 50m
         out = est.estimate(self.conn, fixed_assets_kobo=0, save=False)
@@ -116,6 +113,7 @@ class EstimatorTests(unittest.TestCase):
         add(self.conn, "S1", 1_000_000)
         out = est.estimate(self.conn, save=False)
         self.assertIsNone(out["estimated_tax_kobo"])
+        self.assertIn("Company income tax is not calculated", out["estimated_tax_note"])
         self.assertIn("Guidance only", out["guidance_only"])
 
     def test_annualisation_uses_whole_months_of_records(self):
@@ -154,17 +152,18 @@ class LookupTests(unittest.TestCase):
 
     def test_topic_returns_cited_rules_and_lists_its_gaps(self):
         out = lookup_rules(self.conn, topic="vat")
-        self.assertEqual({r["rule_no"] for r in out["rules"]}, {6, 7})
-        self.assertEqual({g["rule_no"] for g in out["gaps"]}, {8, 9})
+        self.assertEqual({r["rule_no"] for r in out["rules"]}, {6, 7, 8, 9})
+        self.assertEqual(out["gaps"], [])
         for r in out["rules"]:
             for field in ("quote", "source_file", "section", "effective_date", "version"):
                 self.assertTrue(r[field])
         self.assertTrue(out["confirm_with_tax_office"])
 
-    def test_small_business_topic_shows_the_gap_for_version_a(self):
+    def test_small_business_topic_returns_both_threshold_versions(self):
         out = lookup_rules(self.conn, topic="small_business")
-        self.assertEqual([g["rule_no"] for g in out["gaps"]], [1])
-        self.assertIn(2, [r["rule_no"] for r in out["rules"]])
+        self.assertEqual(out["gaps"], [])
+        self.assertEqual({r["rule_no"] for r in out["rules"]} & {1, 2}, {1, 2})
+        self.assertEqual(out["conflicts"], ["R1", "R2"])
 
     def test_gap_entries_carry_no_figures_from_the_scope_file(self):
         for topic in ("small_business", "vat", "records"):
@@ -176,10 +175,9 @@ class LookupTests(unittest.TestCase):
         self.assertIn(11, [r["rule_no"] for r in out["rules"]])
 
     def test_conflict_is_reported(self):
-        db.insert_rule(self.conn, version_a_rule(flag=1))
         out = lookup_rules(self.conn, topic="small_business")
         self.assertTrue(out["has_conflict"])
-        self.assertEqual(out["conflicts"], ["R1"])
+        self.assertEqual(out["conflicts"], ["R1", "R2"])
 
     def test_unknown_topic_is_refused(self):
         with self.assertRaises(ValueError):

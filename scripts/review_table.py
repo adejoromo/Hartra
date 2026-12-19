@@ -27,9 +27,9 @@ def main():
         "# Rule review table",
         "",
         "Source: `data/rules_seed.json`. Nothing here is verified. Check each quote against "
-        "the PDF. Original candidates cite Markdown sections; supplemental entries include "
-        "1-based physical PDF pages checked during extraction. Non-Act source links point to "
-        "the supplied NRS catalogue page, not directly to individual PDFs.",
+        "the PDF. Citations may point to Markdown sections or keys in the targeted Act No. 7 "
+        "JSON extraction; that extraction labels non-verbatim summaries. Non-Act source links "
+        "point to the supplied NRS catalogue page, not directly to individual PDFs.",
     ]
     pending_sources = [
         source for source in doc.get("sources", [])
@@ -47,12 +47,17 @@ def main():
         rule = "%d. %s" % (e["rule_no"], e["title"])
         if e["coverage"] == "gap":
             quote = "GAP: " + e["gap_reason"]
-            source = "not found in source_texts/md"
+            source = "not found in supplied sources"
             page = "n/a"
         else:
             quote = '"%s"' % e["quote"]
+            if e.get("quote_note"):
+                quote = e["quote_note"] + " " + quote
             source = source_display(e["source_file"], e.get("source_url"))
-            page = "%s (PDF page not in markdown)" % e["section"]
+            if e.get("section_ref", {}).get("unit") == "json_key":
+                page = e.get("page", "see extraction metadata")
+            else:
+                page = "%s (PDF page not in markdown)" % e["section"]
         status = e["status"]
         if e["coverage"] == "partial":
             status += " (partial)"

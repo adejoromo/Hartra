@@ -274,6 +274,24 @@ def get_rule(conn, rule_id):
     return _get(conn, "SELECT * FROM rules WHERE id = ?", (rule_id,))
 
 
+def set_rule_conflict_flag(conn, rule_id, conflict_flag, actor="agent"):
+    """Update a sourced conflict marker and audit the before/after values."""
+    if conflict_flag not in (0, 1):
+        raise ValueError("conflict_flag must be 0 or 1")
+    current = get_rule(conn, rule_id)
+    if current is None:
+        raise ValueError("unknown rule %r" % rule_id)
+    if current["conflict_flag"] == conflict_flag:
+        return False
+    before = {"id": rule_id, "conflict_flag": current["conflict_flag"]}
+    after = {"id": rule_id, "conflict_flag": conflict_flag}
+    with conn:
+        conn.execute("UPDATE rules SET conflict_flag = ? WHERE id = ?",
+                     (conflict_flag, rule_id))
+        _audit(conn, actor, "rule.conflict_flag.update", before, after)
+    return True
+
+
 def insert_assessment(conn, assessment, actor="agent"):
     row = {k: assessment.get(k) for k in ASSESSMENT_FIELDS}
     if not isinstance(row["rules_used"], str):

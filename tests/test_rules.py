@@ -7,7 +7,7 @@ from pathlib import Path
 from src.db import ledger as db
 from src.rules import library as lib
 
-GAP_NUMBERS = {1, 8, 9, 12, 13}
+GAP_NUMBERS = {13}
 
 
 class RuleLibraryTests(unittest.TestCase):
@@ -21,8 +21,8 @@ class RuleLibraryTests(unittest.TestCase):
     def test_loads_every_citable_rule_and_no_gap(self):
         result = lib.load_rules(self.conn)
         rows = lib.list_rules(self.conn)
-        self.assertEqual(len(rows), 20)  # 15 candidate rules + 5 supporting entries
-        self.assertEqual(len(result["loaded"]), 20)
+        self.assertEqual(len(rows), 24)  # 19 candidate rules + 5 supporting entries
+        self.assertEqual(len(result["loaded"]), 24)
         stored = {r["rule_no"] for r in rows if r["rule_no"]}
         self.assertFalse(stored & GAP_NUMBERS)
         self.assertEqual(set(range(1, 21)) - stored, GAP_NUMBERS)
@@ -40,13 +40,13 @@ class RuleLibraryTests(unittest.TestCase):
         lib.load_rules(self.conn)
         again = lib.load_rules(self.conn)
         self.assertEqual(again["loaded"], [])
-        self.assertEqual(len(again["already_present"]), 20)
-        self.assertEqual(len(lib.list_rules(self.conn)), 20)
+        self.assertEqual(len(again["already_present"]), 24)
+        self.assertEqual(len(lib.list_rules(self.conn)), 24)
 
     def test_every_insert_is_audited(self):
         lib.load_rules(self.conn)
         actions = [a["action"] for a in db.get_audit_log(self.conn)]
-        self.assertEqual(actions.count("rule.insert"), 20)
+        self.assertEqual(actions.count("rule.insert"), 24)
         self.assertEqual(actions.count("tool.load_rules"), 1)
 
     def test_partial_and_scope_limits_are_kept_in_the_stored_text(self):
@@ -56,11 +56,27 @@ class RuleLibraryTests(unittest.TestCase):
         s1 = db.get_rule(self.conn, "S1")
         self.assertIn("not a small-company", s1["text"])
 
-    def test_only_one_threshold_entry_until_version_a_is_sourced(self):
+    def test_both_threshold_versions_are_loaded_and_flagged_for_confirmation(self):
         lib.load_rules(self.conn)
-        self.assertIsNone(db.get_rule(self.conn, "R1"))
-        self.assertIsNotNone(db.get_rule(self.conn, "R2"))
-        self.assertEqual(sum(r["conflict_flag"] for r in lib.list_rules(self.conn)), 0)
+        r1 = db.get_rule(self.conn, "R1")
+        r2 = db.get_rule(self.conn, "R2")
+        self.assertIsNotNone(r1)
+        self.assertIsNotNone(r2)
+        self.assertEqual((r1["conflict_flag"], r2["conflict_flag"]), (1, 1))
+
+    def test_reload_updates_stale_conflict_flag_and_audits_the_change(self):
+        seed = lib.read_seed()
+        next(e for e in seed["entries"] if e["id"] == "R2")["conflict_flag"] = 0
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "seed.json"
+            path.write_text(json.dumps(seed), encoding="utf-8")
+            lib.load_rules(self.conn, seed_path=path)
+        self.assertEqual(db.get_rule(self.conn, "R2")["conflict_flag"], 0)
+
+        lib.load_rules(self.conn)
+        self.assertEqual(db.get_rule(self.conn, "R2")["conflict_flag"], 1)
+        actions = [a["action"] for a in db.get_audit_log(self.conn)]
+        self.assertEqual(actions.count("rule.conflict_flag.update"), 1)
 
     def test_gap_is_never_loaded_as_a_rule(self):
         seed = lib.read_seed()

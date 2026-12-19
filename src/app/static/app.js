@@ -16,6 +16,127 @@ const TX_FILTERS = [
 const stateText = (v) => t(STATE_KEY[v] || v);
 const issueText = (v) => t(ISSUE_KEY[v] || v);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inlineMarkdown = (text) => {
+  const links = [];
+  text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_match, label, url) => {
+    const token = `\u0000${links.length}\u0000`;
+    links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+    return token;
+  });
+  text = text
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/__(.+?)__/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, "$1<em>$2</em>");
+  return text.replace(/\u0000(\d+)\u0000/g, (_match, index) => links[Number(index)]);
+};
+
+function markdownTableCells(line) {
+  const source = line.trim();
+  const cells = [];
+  let cell = "";
+  for (let i = 0; i < source.length; i += 1) {
+    if (source[i] === "\\" && source[i + 1] === "|") {
+      cell += "|";
+      i += 1;
+    } else if (source[i] === "|") {
+      cells.push(cell.trim());
+      cell = "";
+    } else {
+      cell += source[i];
+    }
+  }
+  cells.push(cell.trim());
+  if (source.startsWith("|")) cells.shift();
+  if (source.endsWith("|") && !source.endsWith("\\|")) cells.pop();
+  return cells;
+}
+
+function markdownTableAlignment(line) {
+  const cells = markdownTableCells(line);
+  if (!cells.length || !cells.every((cell) => /^:?-{3,}:?$/.test(cell))) return null;
+  return cells.map((cell) => cell.startsWith(":") && cell.endsWith(":")
+    ? "center" : cell.endsWith(":") ? "right" : "left");
+}
+
+function renderMarkdown(markdown) {
+  const lines = esc(markdown).replace(/\r\n?/g, "\n").split("\n");
+  const html = [];
+  let paragraph = [];
+  let list = "";
+  const flushParagraph = () => {
+    if (paragraph.length) html.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`);
+    paragraph = [];
+  };
+  const closeList = () => {
+    if (list) html.push(`</${list}>`);
+    list = "";
+  };
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const heading = line.match(/^\s{0,3}(#{1,3})\s+(.+?)\s*#*\s*$/);
+    const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+    const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+    const alignments = i + 1 < lines.length ? markdownTableAlignment(lines[i + 1]) : null;
+    if (line.includes("|") && alignments) {
+      flushParagraph();
+      closeList();
+      const headers = markdownTableCells(line);
+      if (headers.length === alignments.length) {
+        const rows = [];
+        let rowIndex = i + 2;
+        while (rowIndex < lines.length && lines[rowIndex].trim() && lines[rowIndex].includes("|")) {
+          rows.push(markdownTableCells(lines[rowIndex]));
+          rowIndex += 1;
+        }
+        html.push('<div class="markdown-table-wrap"><table><thead><tr>');
+        headers.forEach((header, index) => {
+          html.push(`<th scope="col" class="align-${alignments[index]}">${inlineMarkdown(header)}</th>`);
+        });
+        html.push("</tr></thead><tbody>");
+        rows.forEach((row) => {
+          html.push("<tr>");
+          headers.forEach((_header, index) => {
+            html.push(`<td class="align-${alignments[index]}">${inlineMarkdown(row[index] || "")}</td>`);
+          });
+          html.push("</tr>");
+        });
+        html.push("</tbody></table></div>");
+        i = rowIndex - 1;
+      } else {
+        paragraph.push(line.trim());
+      }
+    } else if (!line.trim()) {
+      flushParagraph();
+      closeList();
+    } else if (heading) {
+      flushParagraph();
+      closeList();
+      const level = heading[1].length;
+      html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+    } else if (unordered || ordered) {
+      flushParagraph();
+      const nextList = unordered ? "ul" : "ol";
+      if (list !== nextList) {
+        closeList();
+        html.push(`<${nextList}>`);
+        list = nextList;
+      }
+      html.push(`<li>${inlineMarkdown((unordered || ordered)[1])}</li>`);
+    } else if (/^\s*([-*_])\s*\1\s*\1\s*$/.test(line)) {
+      flushParagraph();
+      closeList();
+      html.push("<hr>");
+    } else {
+      closeList();
+      paragraph.push(line.trim());
+    }
+  }
+  flushParagraph();
+  closeList();
+  return html.join("");
+}
 let txRows = [];
 let txFilter = "all";
 let txSearch = "";
@@ -84,7 +205,7 @@ function renderTx() {
   const rows = txRows.filter((x) => {
     const filterMatch = txFilter === "all" ||
       (txFilter === "review" ? isNeedsReview(x) : x.direction === txFilter);
-    const searchText = [x.counterparty, x.narration, x.category, x.reason, x.date]
+    const searchText = [x.id, x.counterparty, x.narration, x.category, x.reason, x.date]
       .filter(Boolean).join(" ").toLowerCase();
     return filterMatch && (!query || searchText.includes(query));
   });
@@ -92,7 +213,7 @@ function renderTx() {
   $("#tx-list").innerHTML = rows.length ? rows.map((x) => `
     <div class="card ${x.category === "ask_owner" ? "ask" : ""}">
       <div class="row"><strong>${esc(x.counterparty || "-")}</strong><span>${esc(x.amount)}</span></div>
-      <div class="muted">${esc(x.date)} · ${esc(x.direction === "in" ? t("tx.in") : t("tx.out"))} · ${esc(x.source)}${x.narration ? " · " + esc(x.narration) : ""}</div>
+      <div class="muted"><strong>${esc(x.id)}</strong> · ${esc(x.date)} · ${esc(x.direction === "in" ? t("tx.in") : t("tx.out"))} · ${esc(x.source)}${x.narration ? " · " + esc(x.narration) : ""}</div>
       <div><span class="badge ${x.category === "ask_owner" ? "warn" : "ok"}">${esc(x.category === "ask_owner" ? t("tx.ask") : lbl("cat.", x.category))}</span>
       ${x.flags.map((f) => `<span class="badge warn">${esc(issueText(f))}</span>`).join("")}</div>
       <div class="muted">${esc(t("tx.reason"))}: ${esc(x.reason || "")}</div>
@@ -107,7 +228,7 @@ async function loadFlagged() {
     html += `<h3>${t("flag.questions")} (${f.questions.length})</h3>` + f.questions.map((q) => `
       <div class="card ask">
         <div class="row"><strong>${esc(q.counterparty || "-")}</strong><span>${esc(q.amount)}</span></div>
-        <div class="muted">${esc(q.date)} · ${esc(q.direction === "in" ? t("tx.in") : t("tx.out"))}${q.narration ? " · " + esc(q.narration) : ""}</div>
+        <div class="muted"><strong>${esc(q.transaction_id)}</strong> · ${esc(q.date)} · ${esc(q.direction === "in" ? t("tx.in") : t("tx.out"))}${q.narration ? " · " + esc(q.narration) : ""}</div>
         <div class="muted">${esc(t("flag.why"))}: ${esc(q.why)}</div>
         ${q.options.map((o) => `<button data-answer="${esc(o)}" data-tx="${esc(q.transaction_id)}">${t("answer." + o)}</button>`).join("")}
       </div>`).join("");
@@ -116,7 +237,7 @@ async function loadFlagged() {
     html += `<h3>${t("flag.evidence")} (${f.evidence.length})</h3>` + f.evidence.map((e) => `
       <div class="card">
         <div class="row"><strong>${esc(e.counterparty || "-")}</strong><span>${esc(e.amount)}</span></div>
-        <div class="muted">${esc(e.date)} ${esc(e.narration || "")}</div>
+        <div class="muted"><strong>${esc(e.id)}</strong> · ${esc(e.date)} ${esc(e.narration || "")}</div>
         ${e.issues.map((i) => `<span class="badge warn">${esc(issueText(i))}</span>`).join("")}
         <label>${t("flag.upload")}<input type="file" accept="image/*,.pdf" data-receipt="${esc(e.id)}"></label>
         <label>${t("flag.note")}<input type="text" data-notefor="${esc(e.id)}"></label>
@@ -187,7 +308,11 @@ document.addEventListener("click", async (ev) => {
     document.getElementById(b.dataset.closeDialog).close();
     return;
   }
-  if (b.dataset.tab) return show(b.dataset.tab);
+  if (b.dataset.tab) {
+    const dialog = b.closest("dialog");
+    if (dialog && dialog.open) dialog.close();
+    return show(b.dataset.tab);
+  }
   if (b.dataset.txFilter) {
     txFilter = b.dataset.txFilter;
     renderTx();
@@ -236,7 +361,7 @@ $("#btn-run").onclick = async () => {
   try {
     const r = await post("/api/agent/run", { lang: LANG });
     status.textContent = t("sync.done");
-    $("#agent-text").textContent = r.summary;
+    $("#agent-text").innerHTML = renderMarkdown(r.summary);
     summary.classList.remove("hidden");
     loadState();
   } catch (err) {

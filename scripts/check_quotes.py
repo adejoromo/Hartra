@@ -1,8 +1,8 @@
-"""Check data/rules_seed.json against the source texts.
+"""Check data/rules_seed.json against the Markdown and targeted JSON sources.
 
 For every entry (and every supporting reference):
-  * the verbatim quote must appear in the cited file,
-  * inside the cited section (the source files have no page markers),
+  * the quoted source string must appear in the cited file or JSON key,
+  * inside the cited section or extraction key,
   * every number in an entry's plain text must appear in one of its quotes,
   * no rule may be 'verified'; a gap must carry no quote and no source.
 
@@ -16,7 +16,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = ROOT / "data" / "rules_seed.json"
-SOURCE_DIRS = [ROOT / "data" / "source_texts" / "md", ROOT / "source_texts" / "md"]
+SOURCE_DIRS = [
+    ROOT / "data" / "source_texts" / "md",
+    ROOT / "source_texts" / "md",
+    ROOT / "source_texts" / "json",
+]
 ALLOWED_STATUS = {"needs confirmation", "gap"}
 REQUIRED = ("text", "quote", "source_file", "section", "section_ref", "page",
             "published_date", "effective_date", "version", "status", "conflict_flag")
@@ -79,6 +83,19 @@ def check_quote(quote, file_name, ref, cache, problems, label):
     if needle not in norm("\n".join(lines)):
         problems.append(label + ": quote NOT FOUND anywhere in " + file_name)
         return
+    if ref["unit"] == "json_key":
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as err:
+            problems.append(label + ": could not read JSON source: " + str(err))
+            return
+        section = data.get(str(ref["number"]))
+        if section is None:
+            problems.append(label + ": JSON source key not found: " + str(ref["number"]))
+        elif needle not in norm(json.dumps(section, ensure_ascii=False)):
+            problems.append(label + ": quote NOT FOUND inside JSON source key "
+                            + str(ref["number"]))
+        return
     scope = section_lines(lines, ref["unit"], ref["number"])
     if scope is None:
         problems.append(label + ": cited %s %s not found in %s"
@@ -113,7 +130,8 @@ def check_entry(e, cache, problems):
             check_quote(e["quote"], e["source_file"], e["section_ref"], cache, problems,
                         rid + " main quote")
             checked += 1
-            if str(e["section_ref"]["number"]) not in str(e.get("section", "")):
+            if e["section_ref"]["unit"] in ("section", "regulation") \
+                    and str(e["section_ref"]["number"]) not in str(e.get("section", "")):
                 problems.append(rid + ": section label does not mention the cited number")
         blob = norm(" ".join([e.get("quote") or ""] + [r["quote"] for r in e["references"]]))
         plain = re.sub(r"\bR\d+\b", "", norm(e["text"]))

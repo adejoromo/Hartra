@@ -71,7 +71,8 @@ for r in out["threshold"]["reasons"]:
 
 check(out["threshold"]["state"] == est.CONFIRM, "demo data gives 'confirm with the tax office'",
       out["threshold"]["state"])
-check(out["estimated_tax_kobo"] is None, "no tax amount is invented (no stored rate)")
+check(out["estimated_tax_kobo"] is None,
+      "no company income-tax amount is calculated from the VAT rule")
 check(out["turnover_kobo"] == sum(t["amount_kobo"] for t in db.list_transactions(conn)
                                   if t["direction"] == "in" and t["category"] == "sale"),
       "turnover equals the sum of the ledger's labeled sales")
@@ -89,7 +90,9 @@ check(after["expenses_kobo"] == out["expenses_kobo"] + 100000
 tool = lookup_rules(conn, topic="small_business")
 check(all(r["quote"] and r["source_file"] and r["section"] and r["effective_date"]
           for r in tool["rules"]), "lookup_rules returns citations on every rule")
-check([g["rule_no"] for g in tool["gaps"]] == [1], "lookup_rules lists rule 1 as a gap")
+check([g["rule_no"] for g in tool["gaps"]] == [], "small-business lookup has no unsourced gaps")
+check({r["rule_no"] for r in tool["rules"]} & {1, 2} == {1, 2},
+      "lookup_rules includes both sourced threshold versions")
 check("tool.estimate" in [a["action"] for a in db.get_audit_log(conn)], "estimate is in the audit log")
 
 if failures:

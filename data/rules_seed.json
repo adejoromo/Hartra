@@ -1,18 +1,18 @@
 {
   "_meta": {
-    "description": "Rule seed for Hartra. Built only from the files in source_texts/md. Nothing is from memory. No entry is verified.",
+    "description": "Rule seed for Hartra. Built from source_texts/md and the targeted Act No. 7 extraction in source_texts/json. Nothing is from memory. No entry is verified.",
     "scope_file": "docs/scope.md",
     "status_values": [
       "needs confirmation",
       "gap"
     ],
-    "conflict_flag_note": "conflict_flag is 1 only when two supplied sources disagree. R1 and R2 share conflict_group 'small-business-threshold' but R1 is a gap, so the flag stays 0.",
+    "conflict_flag_note": "R1 and R2 are sourced threshold definitions from different Acts with different limits. Both retain needs-confirmation status and conflict_flag 1 until NRS confirms which definition applies.",
     "counts": {
-      "gap": 5,
-      "found": 10,
-      "partial": 5
+      "gap": 1,
+      "found": 12,
+      "partial": 7
     },
-    "gap_note": "Rules 1, 8, 9, 12 and 13 were not found in the locally supplied source texts. The separate Nigeria Tax Act (No. 7 of 2025) may address some items; its user-provided URL is recorded, but the PDF has not been downloaded or reviewed. The Nigeria Tax Administration Act (No. 5) remains the local file."
+    "gap_note": "The supplied Act No. 7 extraction supports rules 1, 8, 9 and 12. Rule 13 remains a gap because the extraction explicitly found no cash-payment or undocumented-expense deduction rule in that Act."
   },
   "sources": [
     {
@@ -23,7 +23,7 @@
       "pdf_pages": 93,
       "structure": "section numbers (bold) and Chapter/Part headings; no page markers",
       "used": true,
-      "note": "The local file is the Nigeria Tax Administration Act, 2025 (Act No. 5), despite its filename. The separate Nigeria Tax Act (Act No. 7) URL is recorded as another source and has not been reviewed.",
+      "note": "The local Markdown file is the Nigeria Tax Administration Act, 2025 (Act No. 5), despite its filename. It is separate from the Act No. 7 scan and extraction listed below.",
       "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
     },
     {
@@ -71,31 +71,44 @@
       "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
     },
     {
-      "file": "Nigeria-Tax-Act-2025-No-7.pdf",
-      "title": "Nigeria Tax Act, 2025 (Act No. 7; not yet reviewed)",
-      "issuer": "NRS-hosted PDF; document details not yet checked",
-      "date": null,
-      "pdf_pages": null,
-      "structure": "Not downloaded or reviewed",
-      "used": false,
-      "local_file": false,
+      "file": "Nigeria-Tax-Act-2025.pdf",
+      "title": "Nigeria Tax Act, 2025 (Act No. 7; local scan)",
+      "issuer": "Federal Government Printer, Lagos (Official Gazette No. 117, Vol. 112)",
+      "date": "2025-06-26 (gazetted)",
+      "pdf_pages": 210,
+      "structure": "Scanned PDF; targeted rule extraction is in source_texts/json/nigeria_tax_act_2025_extracts.json",
+      "used": true,
+      "local_file": true,
       "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
-      "note": "User-provided direct URL for the separate Nigeria Tax Act. This is not the existing local Nigeria Tax Administration Act (Act No. 5); no rules have been extracted from it yet."
+      "note": "Separate from the Nigeria Tax Administration Act (Act No. 5). The targeted JSON extraction was reviewed; rules remain needs-confirmation, and its R9/R12 passages are summaries rather than verbatim statutory quotations."
+    },
+    {
+      "file": "nigeria_tax_act_2025_extracts.json",
+      "title": "Targeted OCR extraction for the Nigeria Tax Act, 2025 (Act No. 7)",
+      "issuer": "Extracted from Official Gazette No. 117, Vol. 112",
+      "date": "2026-12-19 (extraction)",
+      "pdf_pages": null,
+      "structure": "JSON keyed by candidate rule, with Act section references and scan-page pointers",
+      "used": true,
+      "local_file": true,
+      "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
+      "note": "R1's missing definition page was supplemented per the extraction metadata. R9 and R12 are non-verbatim summaries; confirm their wording against the PDF."
     }
   ],
   "conversion_flags": [
-    "No file has page markers. Citations use section or regulation numbers. 'page' is recorded as n/a until the owner checks the PDF.",
-    "SOURCES.md is missing, so the existing documents are not marked current or superseded. The NRS catalogue URL is user-provided for existing documents; a direct URL for the separate Nigeria Tax Act (No. 7) is recorded, but its PDF has not been reviewed.",
-    "No commencement clause was found in the Act. Effective dates are recorded as 'not stated in source (owner to confirm)'. The 2025-06-26 date is the gazette date.",
+    "The Act No. 5 Markdown sources have no page markers. The Act No. 7 extraction includes scan-page pointers for R8, R9 and R12; verify those against the PDF.",
+    "SOURCES.md is missing, so the existing documents are not marked current or superseded. The local Act No. 7 scan and its targeted JSON extraction are now recorded alongside the separate Act No. 5 Markdown source.",
+    "The Act No. 5 source has no commencement clause in its extracted text. The Act No. 7 JSON metadata gives commencement as 2026-01-01; confirm both dates against official copies.",
     "Headings are displaced from their sections (for example s.3(2) First Schedule, s.12, s.65-67, s.88). Quotes are tied to the section number, not the nearest heading.",
     "Sentences are split across paragraphs (for example s.31(3), s.34(4)). The quote checker normalises whitespace and markdown before matching.",
     "The table of contents is misaligned (titles and numbers shifted). It was not used.",
     "s.65(1)(a) reads 'shall beadded thereto' (probable conversion error). The quote used stops before it.",
     "Headings for s.103 and s.104 are merged into one line.",
-    "s.147 'Taxable Goods and Services' says 'Part IV of Chapter 7', while s.144(3)(c) says 'Part IV of Chapter Eight' of the Nigeria Tax Act. Either the Act is inconsistent or the conversion is wrong. The PDF must settle it. Affects R8 and R9 only as pointers.",
+    "The Act No. 5 cross-references s.147 'Taxable Goods and Services' as 'Part IV of Chapter 7' and s.144(3)(c) as 'Part IV of Chapter Eight' of the Nigeria Tax Act. Check the cross-reference in the PDF; the Act No. 7 extraction separately identifies s.147 as the VAT-rate provision.",
     "s.22(8) exempts a person 'granted exemption in subsection (5)' from ss.100 and 102, but subsection (5) is the opt-out. The meaning is unclear and was not relied on.",
-    "The Act uses 'small company' (ss.11, 22(7)) but defines only 'Small Business' (s.147). Whether they are the same is for the PDF and the tax office.",
-    "Money is written 'N100,000,000.00' (no naira sign) in the Act. Quotes keep the source form.",
+    "The Act No. 5 uses 'small company' (ss.11, 22(7)) but defines 'Small Business' (s.147); the Act No. 7 separately defines 'small company' in s.201. Whether either definition controls the owner's case requires confirmation.",
+    "Money in the Act No. 5 definition is written 'N100,000,000.00' (no naira sign). Quotes keep the source form.",
+    "The Act No. 7 scan is missing gazette pages A506-A507 and A510-A513, including part of the s.201 definitions. The R1 definition was supplemented from public copies per the extraction metadata.",
     "The refund circular's file name says 30_05_2026 but its text says published 29 June 2026. Orphaned list markers appear at lines 215-217 and 253-255.",
     "Tables: none of the quoted passages is a table. The only tables (refund circular para 16 and the Act's explanatory memorandum) were not used.",
     "Garbled numbers: none seen in the quoted passages. Every figure in a quote was read from the source line and is machine-checked by scripts/check_quotes.py."
@@ -104,25 +117,28 @@
     {
       "id": "R1",
       "rule_no": 1,
-      "title": "Small-company threshold, version A (50 million turnover, as named in docs/scope.md)",
-      "coverage": "gap",
-      "text": "GAP: not found in the supplied source texts.",
-      "quote": null,
-      "source_title": null,
-      "source_file": null,
-      "section": null,
-      "section_ref": null,
-      "page": null,
-      "source_url": null,
-      "published_date": null,
-      "effective_date": null,
-      "version": null,
-      "status": "gap",
-      "conflict_flag": 0,
+      "title": "Small-company threshold, version A (Nigeria Tax Act No. 7)",
+      "coverage": "partial",
+      "text": "The supplied extraction defines a small company using annual gross turnover and total fixed assets, and excludes businesses providing professional services. This differs from the Small Business definition in R2; the terms and applicable threshold must be confirmed for this company.",
+      "quote": "\"small company\" means a company that earns gross turnover of N50,000,000 or less per annum with total fixed assets not exceeding N250,000,000, provided that any business providing professional services shall not be classified as a small company;",
+      "source_title": "Nigeria Tax Act, 2025 (Act No. 7)",
+      "source_file": "nigeria_tax_act_2025_extracts.json",
+      "section": "s.201 (definition), applied by ss.56(a) and 59(1)",
+      "section_ref": {
+        "unit": "json_key",
+        "number": "rule_1_small_company_threshold_version_A"
+      },
+      "page": "n/a: definition page missing from scan; JSON metadata says supplemented against public copies",
+      "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
+      "published_date": "2025-06-26",
+      "effective_date": "2026-01-01",
+      "version": "Official Gazette No. 117, Vol. 112, Act No. 7; JSON extraction dated 2026-12-19",
+      "status": "needs confirmation",
+      "conflict_flag": 1,
       "conflict_group": "small-business-threshold",
       "confirm_with": "Nigeria Revenue Service (NRS)",
       "confirm_with_basis": "R18",
-      "gap_reason": "Not found in any local file in source_texts/md. The only turnover threshold for a small business in the supplied files is the s.147 definition (entry R2). The only occurrence of N50,000,000 in the files is s.29(1)(a) of the Act, a monthly transaction-reporting limit for banks, which is not a business threshold. The separate Nigeria Tax Act (No. 7 of 2025) has a source URL recorded, but its PDF has not been downloaded or reviewed.",
+      "missing": "The definition page is missing from this scan and was supplemented per the JSON metadata. Confirm whether the Act No. 7 'small company' definition applies alongside the Act No. 5 'Small Business' definition.",
       "references": [
         {
           "purpose": "NOT a threshold: the only N50,000,000 in the sources (bank reporting of individual customers)",
@@ -139,7 +155,8 @@
       "related": [
         "R2"
       ],
-      "notes": null
+      "notes": null,
+      "effective_date_basis": "Act No. 7 JSON metadata gives commencement as 2026-01-01; owner to confirm against the official PDF."
     },
     {
       "id": "R2",
@@ -161,7 +178,7 @@
       "effective_date": "2025-06-26",
       "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
       "status": "needs confirmation",
-      "conflict_flag": 0,
+      "conflict_flag": 1,
       "conflict_group": "small-business-threshold",
       "confirm_with": "Nigeria Revenue Service (NRS)",
       "confirm_with_basis": "R18",
@@ -183,7 +200,7 @@
         "R1",
         "R3"
       ],
-      "notes": "Paired with gap R1. A conflict between two versions cannot be confirmed because version A is not in the sources, so conflict_flag stays 0. The Step 5 threshold behaviour for a missing version needs the owner's decision.",
+      "notes": "Paired with R1 from the Nigeria Tax Act No. 7. The two thresholds appear in different Acts and use different defined terms ('Small Business' and 'small company'); keep both flagged and confirm which applies to this company.",
       "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
     },
     {
@@ -389,24 +406,26 @@
       "id": "R8",
       "rule_no": 8,
       "title": "VAT rate",
-      "coverage": "gap",
-      "text": "GAP: not found in the supplied source texts.",
-      "quote": null,
-      "source_title": null,
-      "source_file": null,
-      "section": null,
-      "section_ref": null,
-      "page": null,
-      "source_url": null,
-      "published_date": null,
-      "effective_date": null,
-      "version": null,
-      "status": "gap",
+      "coverage": "found",
+      "text": "The Act No. 7 extraction states that VAT is charged at 7.5% on the value of all taxable supplies, subject to Part IX of the Chapter.",
+      "quote": "Subject to the provisions of Part IX of this Chapter, VAT shall be charged on the value of all taxable supplies at the rate of 7.5%.",
+      "source_title": "Nigeria Tax Act, 2025 (Act No. 7)",
+      "source_file": "nigeria_tax_act_2025_extracts.json",
+      "section": "s.147",
+      "section_ref": {
+        "unit": "json_key",
+        "number": "rule_8_vat_rate"
+      },
+      "page": "91 (PDF scan), gazette A475",
+      "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
+      "published_date": "2025-06-26",
+      "effective_date": "2026-01-01",
+      "version": "Official Gazette No. 117, Vol. 112, Act No. 7; JSON extraction dated 2026-12-19",
+      "status": "needs confirmation",
       "conflict_flag": 0,
       "conflict_group": null,
       "confirm_with": "Nigeria Revenue Service (NRS)",
       "confirm_with_basis": "R18",
-      "gap_reason": "No VAT rate appears in the local source files. The Act defers to the Nigeria Tax Act (No. 7 of 2025), whose source URL is recorded but whose PDF has not yet been reviewed. The refund circular refers to 'VAT charged and the rate' on a tax invoice (s.15 h) but states no rate.",
       "references": [
         {
           "purpose": "VAT is administered by the NRS",
@@ -437,53 +456,57 @@
     {
       "id": "R9",
       "rule_no": 9,
-      "title": "VAT-exempt items (relevant to food and bakery goods)",
-      "coverage": "gap",
-      "text": "GAP: not found in the supplied source texts.",
-      "quote": null,
-      "source_title": null,
-      "source_file": null,
-      "section": null,
-      "section_ref": null,
-      "page": null,
-      "source_url": null,
-      "published_date": null,
-      "effective_date": null,
-      "version": null,
-      "status": "gap",
+      "title": "VAT-exempt and zero-rated items (food and bakery goods)",
+      "coverage": "partial",
+      "text": "The JSON extraction distinguishes VAT-exempt supplies from zero-rated supplies. It identifies white and brown bread and specified flour and starch products in the basic-food list for zero-rated supplies; do not describe these bakery items as exempt. This is an extraction summary, not verbatim statutory text.",
+      "quote": "white bread and brown bread",
+      "quote_note": "Extracted item fragment, not the full statutory provision; verify the zero-rated classification against the PDF.",
+      "source_title": "Nigeria Tax Act, 2025 (Act No. 7)",
+      "source_file": "nigeria_tax_act_2025_extracts.json",
+      "section": "ss.185-188 (exempt, zero-rated and basic food supplies)",
+      "section_ref": {
+        "unit": "json_key",
+        "number": "rule_9_vat_exempt_items"
+      },
+      "page": "108-111 (PDF scan), gazette A492-A495",
+      "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
+      "published_date": "2025-06-26",
+      "effective_date": "2026-01-01",
+      "version": "Official Gazette No. 117, Vol. 112, Act No. 7; non-verbatim JSON extraction dated 2026-12-19",
+      "status": "needs confirmation",
       "conflict_flag": 0,
       "conflict_group": null,
       "confirm_with": "Nigeria Revenue Service (NRS)",
       "confirm_with_basis": "R18",
-      "gap_reason": "No list of VAT-exempt items appears in the local source files, and no file mentions bread, bakery goods or food. The Act and the refund circular only say that such a list exists in the Nigeria Tax Act (No. 7 of 2025), whose source URL is recorded but whose PDF has not yet been reviewed.",
       "references": [
         {
-          "purpose": "the list is in the Nigeria Tax Act and can be changed by the Minister",
-          "source_file": "Nigeria-Tax-Act-2025.md",
-          "section": "s.144(3)(c)",
+          "purpose": "basic food items are included in the zero-rated supplies extraction",
+          "source_file": "nigeria_tax_act_2025_extracts.json",
+          "section": "s.186",
           "section_ref": {
-            "unit": "section",
-            "number": 144
+            "unit": "json_key",
+            "number": "rule_9_vat_exempt_items"
           },
-          "quote": "amend, vary or modify the list set out in Part IV of Chapter Eight of Nigeria Tax Act with respect to Value Added Tax",
-          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+          "quote": "basic food items",
+          "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf"
         },
         {
-          "purpose": "exempt items exist, but none are named",
-          "source_file": "GUIDELINES_ON_TAX_REFUND_30_05_2026_85b67c6137.md",
-          "section": "paragraph 11.4 (VAT paid on exempt items)",
+          "purpose": "the basic-food definition includes specified flour and starch products",
+          "source_file": "nigeria_tax_act_2025_extracts.json",
+          "section": "s.188",
           "section_ref": {
-            "unit": "heading",
-            "number": "11.4"
+            "unit": "json_key",
+            "number": "rule_9_vat_exempt_items"
           },
-          "quote": "Input VAT incurred on exempt items cannot be claimed against output VAT, hence it should be expensed in the income statement.",
-          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+          "quote": "flour and starch (corn, plantain, cassava, beans, wheat, rice, yam flour, garri)",
+          "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf"
         }
       ],
       "related": [
         "R8"
       ],
-      "notes": "The Act points to Part IV of Chapter 7 (s.147) and Part IV of Chapter Eight (s.144(3)(c)) of the Nigeria Tax Act. The two references differ; check the PDF."
+      "missing": "The JSON gives item summaries rather than verbatim subsections. Check the complete exempt/zero-rated lists and exact wording in the scanned Act before using this for product-specific VAT treatment.",
+      "notes": "The extraction lists s.185 exempt supplies separately from s.186 zero-rated supplies, and identifies basic food items in s.188. The supplied PDF has not been visually verified for these pages."
     },
     {
       "id": "R10",
@@ -589,42 +612,79 @@
       "id": "R12",
       "rule_no": 12,
       "title": "Evidence needed to support an expense claim",
-      "coverage": "gap",
-      "text": "GAP: not found in the supplied source texts.",
-      "quote": null,
-      "source_title": null,
-      "source_file": null,
-      "section": null,
-      "section_ref": null,
-      "page": null,
-      "source_url": null,
-      "published_date": null,
-      "effective_date": null,
-      "version": null,
-      "status": "gap",
+      "coverage": "partial",
+      "text": "Source-extract summary, not verbatim statutory text: expense deductions must be claimed in writing in the prescribed form; the authority can require documentary evidence and may refuse a claim if evidence is absent or inadequate. The extraction also flags limits for bad debts, VAT/import-duty compliance, and capital allowances.",
+      "quote": "The tax authority may require documentary evidence for a deduction claim under s.30(2)(a); deduction refused in whole or part where evidence is absent or inadequate (s.32(1)).",
+      "quote_note": "Non-verbatim extraction summary; verify against the cited statutory sections in the PDF.",
+      "source_title": "Nigeria Tax Act, 2025 (Act No. 7)",
+      "source_file": "nigeria_tax_act_2025_extracts.json",
+      "section": "ss.20(1)(h), 21(p), 27(2), 30(2)(a), 31 and 32(1)",
+      "section_ref": {
+        "unit": "json_key",
+        "number": "rule_12_expense_evidence"
+      },
+      "page": "26-33 (PDF scan), gazette A410-A417",
+      "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
+      "published_date": "2025-06-26",
+      "effective_date": "2026-01-01",
+      "version": "Official Gazette No. 117, Vol. 112, Act No. 7; non-verbatim JSON extraction dated 2026-12-19",
+      "status": "needs confirmation",
       "conflict_flag": 0,
       "conflict_group": null,
       "confirm_with": "Nigeria Revenue Service (NRS)",
       "confirm_with_basis": "R18",
-      "gap_reason": "No provision on the evidence needed for an expense claim, and no receipt rule, appears in the local source files. The closest text is the general requirement that records contain 'sufficient information' (s.31(2)). The Nigeria Tax Act (No. 7 of 2025) source URL is recorded but its PDF has not yet been reviewed. The refund circular lists invoice contents (s.15) for VAT refund claims only, which is a different matter.",
       "references": [
         {
-          "purpose": "closest provision: a general record-content rule, NOT an evidence rule for expenses",
-          "source_file": "Nigeria-Tax-Act-2025.md",
-          "section": "s.31(2)",
+          "purpose": "deduction claims must be made in writing in the prescribed form (extract summary)",
+          "source_file": "nigeria_tax_act_2025_extracts.json",
+          "section": "s.31",
           "section_ref": {
-            "unit": "section",
-            "number": 31
+            "unit": "json_key",
+            "number": "rule_12_expense_evidence"
           },
-          "quote": "The books or records of accounts shall contain sufficient information or data of all relevant transactions for the ascertainment of the person's tax liability.",
-          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+          "quote": "Deduction not allowed unless claimed in writing in the form prescribed by the relevant tax authority (s.31).",
+          "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf"
+        },
+        {
+          "purpose": "bad or doubtful debt evidence (extract summary)",
+          "source_file": "nigeria_tax_act_2025_extracts.json",
+          "section": "s.20(1)(h)",
+          "section_ref": {
+            "unit": "json_key",
+            "number": "rule_12_expense_evidence"
+          },
+          "quote": "Bad/doubtful debts deductible only to the extent proven to the satisfaction of the authority (s.20(1)(h)).",
+          "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf"
+        },
+        {
+          "purpose": "VAT and import-duty conditions for expense deductions (extract summary)",
+          "source_file": "nigeria_tax_act_2025_extracts.json",
+          "section": "s.21(p)",
+          "section_ref": {
+            "unit": "json_key",
+            "number": "rule_12_expense_evidence"
+          },
+          "quote": "Expense on which VAT was due but not charged, or import duty/levy unpaid (imported items), is not deductible (s.21(p)).",
+          "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf"
+        },
+        {
+          "purpose": "capital-allowance conditions for qualifying capital expenditure (extract summary)",
+          "source_file": "nigeria_tax_act_2025_extracts.json",
+          "section": "s.27(2)",
+          "section_ref": {
+            "unit": "json_key",
+            "number": "rule_12_expense_evidence"
+          },
+          "quote": "Qualifying capital expenditure ineligible for capital allowance on the same VAT/import-duty condition; Industrial Inspectorate certificate of acceptance required for priority-sector assets (s.27(2)).",
+          "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf"
         }
       ],
       "related": [
         "R10",
         "R13"
       ],
-      "notes": null
+      "missing": "The JSON provides summaries, not exact statutory wording. Check the cited provisions in the PDF and confirm how the statutory documentary-evidence standard applies to this business's expense records.",
+      "notes": "The extraction does not establish a universal receipt threshold or a cash-only deduction ban. Do not treat the prototype's receipt reminder as a statutory rule."
     },
     {
       "id": "R13",
@@ -647,7 +707,7 @@
       "conflict_group": null,
       "confirm_with": "Nigeria Revenue Service (NRS)",
       "confirm_with_basis": "R18",
-      "gap_reason": "No provision on cash transactions or undocumented payments appears in the Act (the word 'cash' does not occur in it). The word 'undocumented' appears only in the Common Reporting Standard guidelines, where it means an undocumented financial account held at a bank, which is unrelated to this rule and was not used.",
+      "gap_reason": "The supplied Act No. 7 extraction explicitly reports that the Act contains no rule denying deductions for cash-paid or undocumented expenses. The general record-keeping and expense-evidence provisions do not establish a cash-specific tax treatment; cross-check the Act No. 5 and tax-office guidance before adding one.",
       "references": [
         {
           "purpose": "closest provision: a general record-content rule, NOT a cash or undocumented payment rule",

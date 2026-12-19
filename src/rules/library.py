@@ -1,12 +1,12 @@
 """Hartra Step 2: the rule library.
 
-Loads data/rules_seed.json into the rules table. Only entries that have a verbatim quote
-are loaded. Gaps (rules not found in the source texts) are never loaded: they have no
-quote and no source, so they cannot be cited. They are listed by list_gaps().
+Loads data/rules_seed.json into the rules table. Gaps (rules not found in source texts)
+are never loaded: they have no quote and no source, so they cannot be cited. They are
+listed by list_gaps(). JSON extraction summaries remain marked as partial and unverified.
 
 Nothing here sets a rule to 'verified'. Only the owner does that, after checking the PDF.
-Rule 1 (small-company threshold, version A) is a gap until the Nigeria Tax Act No. 7 is
-supplied, so the threshold conflict does not yet exist as two stored entries.
+The targeted Nigeria Tax Act No. 7 extraction now supplies rules 1, 8, 9 and 12.
+Rule 13 remains a gap because the extraction found no cash-payment deduction rule.
 """
 import json
 import re
@@ -86,7 +86,10 @@ def load_rules(conn, seed_path=SEED, actor="agent"):
         if entry["status"] == "gap":
             continue
         row = rule_row(entry)
-        if db.get_rule(conn, row["id"]):
+        existing = db.get_rule(conn, row["id"])
+        if existing:
+            if existing["conflict_flag"] != row["conflict_flag"]:
+                db.set_rule_conflict_flag(conn, row["id"], row["conflict_flag"], actor=actor)
             skipped.append(row["id"])
             continue
         db.insert_rule(conn, row, actor=actor)

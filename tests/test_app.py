@@ -57,7 +57,9 @@ class AppTests(unittest.TestCase):
         page = self.client.get("/").text
         for needle in ('data-i="banner.simulated"', 'data-i="banner.guidance"', 'name="viewport"',
                        'data-tab="approval"', '<dialog id="cash-dialog"',
-                       '<dialog id="daily-check-dialog"', 'aria-haspopup="dialog"'):
+                       '<dialog id="daily-check-dialog"', 'aria-haspopup="dialog"',
+                       'id="summary-next-actions"', 'data-tab="flagged"',
+                       'data-tab="transactions"'):
             self.assertIn(needle, page)
         strings = self.client.get("/i18n/en.json").json()
         self.assertIn("simulated", strings["banner.simulated"])
@@ -170,7 +172,8 @@ class AppTests(unittest.TestCase):
             for f in ("quote", "source_file", "section", "effective_date", "version"):
                 self.assertTrue(r[f])
             self.assertEqual(r["status"], "needs confirmation")
-        self.assertEqual([g["rule_no"] for g in d["gaps"]], [1])
+        self.assertEqual([g["rule_no"] for g in d["gaps"]], [13])
+        self.assertEqual({r["rule_no"] for r in d["rules"]} & {1, 8, 9, 12}, {1, 8, 9, 12})
 
     def test_viewing_the_estimate_writes_nothing(self):
         self.client.post("/api/sync")
