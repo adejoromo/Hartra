@@ -1,0 +1,461 @@
+[
+ {
+  "id": "BNK-001",
+  "date": "2026-09-16",
+  "amount": 680000,
+  "type": "debit",
+  "narration": "Flour purchase",
+  "counterparty": "Ilorin Flour Mills",
+  "source": "bank",
+  "receipt": "receipt_BNK-001.jpg"
+ },
+ {
+  "id": "BNK-002",
+  "date": "2026-09-17",
+  "amount": 820000,
+  "type": "credit",
+  "narration": "bread supply Sept",
+  "counterparty": "Ilorin Grand Hotel",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-001",
+  "date": "2026-09-20",
+  "amount": 265000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 20 Sep",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-003",
+  "date": "2026-09-22",
+  "amount": 310000,
+  "type": "debit",
+  "narration": "Sugar purchase",
+  "counterparty": "SweetCane Traders",
+  "source": "bank",
+  "receipt": "receipt_BNK-003.jpg"
+ },
+ {
+  "id": "BNK-004",
+  "date": "2026-09-24",
+  "amount": 540000,
+  "type": "credit",
+  "narration": "snack order term start",
+  "counterparty": "Unity Primary School",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-002",
+  "date": "2026-09-27",
+  "amount": 280000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 27 Sep",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-005",
+  "date": "2026-09-28",
+  "amount": 260000,
+  "type": "debit",
+  "narration": "Butter purchase",
+  "counterparty": "Dairy Best",
+  "source": "bank",
+  "receipt": "receipt_BNK-005.jpg"
+ },
+ {
+  "id": "BNK-006",
+  "date": "2026-09-30",
+  "amount": 910000,
+  "type": "credit",
+  "narration": "small chops event",
+  "counterparty": "Sunrise Caterers",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-007",
+  "date": "2026-10-03",
+  "amount": 460000,
+  "type": "credit",
+  "narration": "bread wholesale",
+  "counterparty": "Adaeze Stores",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-003",
+  "date": "2026-10-04",
+  "amount": 240000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 04 Oct",
+  "source": "cash",
+  "note": "weekly cash book, page 3"
+ },
+ {
+  "id": "BNK-008",
+  "date": "2026-10-05",
+  "amount": 95000,
+  "type": "debit",
+  "narration": "Gas refill",
+  "counterparty": "Ilorin Gas Plant",
+  "source": "bank",
+  "receipt": "receipt_BNK-008.jpg"
+ },
+ {
+  "id": "BNK-009",
+  "date": "2026-10-08",
+  "amount": 760000,
+  "type": "credit",
+  "narration": "bread supply Oct wk1",
+  "counterparty": "Ilorin Grand Hotel",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-010",
+  "date": "2026-10-10",
+  "amount": 240000,
+  "type": "debit",
+  "narration": "Packaging boxes",
+  "counterparty": "PackRight Ltd",
+  "source": "bank",
+  "receipt": "receipt_BNK-010.jpg"
+ },
+ {
+  "id": "CSH-004",
+  "date": "2026-10-11",
+  "amount": 310000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 11 Oct",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-011",
+  "date": "2026-10-14",
+  "amount": 1200000,
+  "type": "credit",
+  "narration": "wedding cake deposit",
+  "counterparty": "Kwara Events Hub",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-011",
+  "date": "2026-10-14",
+  "amount": 1200000,
+  "type": "credit",
+  "narration": "wedding cake deposit",
+  "counterparty": "Kwara Events Hub",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-012",
+  "date": "2026-10-15",
+  "amount": 1450000,
+  "type": "debit",
+  "narration": "Flour purchase",
+  "counterparty": "Ilorin Flour Mills",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-005",
+  "date": "2026-10-17",
+  "amount": 260000,
+  "type": "credit",
+  "narration": "Cash order: wedding cakes",
+  "source": "cash"
+ },
+ {
+  "id": "CSH-006",
+  "date": "2026-10-18",
+  "amount": 295000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 18 Oct",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-013",
+  "date": "2026-10-19",
+  "amount": 280000,
+  "type": "debit",
+  "narration": "Butter purchase",
+  "counterparty": "Dairy Best",
+  "source": "bank",
+  "receipt": "receipt_BNK-013.jpg"
+ },
+ {
+  "id": "BNK-014",
+  "date": "2026-10-20",
+  "amount": 580000,
+  "type": "credit",
+  "narration": "snack order",
+  "counterparty": "Unity Primary School",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-015",
+  "date": "2026-10-22",
+  "amount": 120000,
+  "type": "credit",
+  "narration": "for you",
+  "counterparty": "Aunty Funke O.",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-016",
+  "date": "2026-10-24",
+  "amount": 120000,
+  "type": "debit",
+  "narration": "Delivery riders",
+  "counterparty": "Swift Riders",
+  "source": "bank",
+  "receipt": "receipt_BNK-016.jpg"
+ },
+ {
+  "id": "CSH-007",
+  "date": "2026-10-25",
+  "amount": 270000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 25 Oct",
+  "source": "cash",
+  "note": "weekly cash book, page 6"
+ },
+ {
+  "id": "BNK-017",
+  "date": "2026-10-27",
+  "amount": 840000,
+  "type": "credit",
+  "narration": "small chops order",
+  "counterparty": "Sunrise Caterers",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-008",
+  "date": "2026-11-01",
+  "amount": 305000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 01 Nov",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-018",
+  "date": "2026-11-02",
+  "amount": 690000,
+  "type": "credit",
+  "narration": "harvest event bread",
+  "counterparty": "Cornerstone Church",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-019",
+  "date": "2026-11-03",
+  "amount": 150000,
+  "type": "debit",
+  "narration": "Stall fee Q4",
+  "counterparty": "Ilorin Central Market Association",
+  "source": "bank",
+  "receipt": "receipt_BNK-019.jpg"
+ },
+ {
+  "id": "BNK-020",
+  "date": "2026-11-06",
+  "amount": 430000,
+  "type": "credit",
+  "narration": "",
+  "counterparty": "Adaeze Stores",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-009",
+  "date": "2026-11-08",
+  "amount": 255000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 08 Nov",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-021",
+  "date": "2026-11-10",
+  "amount": 800000,
+  "type": "credit",
+  "narration": "",
+  "counterparty": "Ilorin Grand Hotel",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-022",
+  "date": "2026-11-12",
+  "amount": 620000,
+  "type": "debit",
+  "narration": "Sugar purchase",
+  "counterparty": "SweetCane Traders",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-023",
+  "date": "2026-11-13",
+  "amount": 350000,
+  "type": "credit",
+  "narration": "birthday cakes",
+  "counterparty": "Mrs. Yetunde Bello",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-010",
+  "date": "2026-11-15",
+  "amount": 285000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 15 Nov",
+  "source": "cash",
+  "note": "weekly cash book, page 9"
+ },
+ {
+  "id": "BNK-024",
+  "date": "2026-11-18",
+  "amount": 620000,
+  "type": "credit",
+  "narration": "",
+  "counterparty": "Unity Primary School",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-025",
+  "date": "2026-11-20",
+  "amount": 105000,
+  "type": "debit",
+  "narration": "Gas refill",
+  "counterparty": "Ilorin Gas Plant",
+  "source": "bank",
+  "receipt": "receipt_BNK-025.jpg"
+ },
+ {
+  "id": "BNK-026",
+  "date": "2026-11-21",
+  "amount": 1050000,
+  "type": "credit",
+  "narration": "wedding cake balance",
+  "counterparty": "Kwara Events Hub",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-011",
+  "date": "2026-11-22",
+  "amount": 320000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 22 Nov",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-027",
+  "date": "2026-11-26",
+  "amount": 880000,
+  "type": "credit",
+  "narration": "",
+  "counterparty": "Sunrise Caterers",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-012",
+  "date": "2026-11-28",
+  "amount": 220000,
+  "type": "credit",
+  "narration": "Cash order: school party",
+  "source": "cash"
+ },
+ {
+  "id": "CSH-013",
+  "date": "2026-11-29",
+  "amount": 275000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 29 Nov",
+  "source": "cash"
+ },
+ {
+  "id": "BNK-028",
+  "date": "2026-11-30",
+  "amount": 85000,
+  "type": "credit",
+  "narration": "TRF",
+  "counterparty": "ZX Holdings",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-029",
+  "date": "2026-12-01",
+  "amount": 520000,
+  "type": "credit",
+  "narration": "naming ceremony chops",
+  "counterparty": "Alhaja Sidikat",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-030",
+  "date": "2026-12-02",
+  "amount": 480000,
+  "type": "debit",
+  "narration": "Packaging boxes",
+  "counterparty": "PackRight Ltd",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-031",
+  "date": "2026-12-04",
+  "amount": 870000,
+  "type": "credit",
+  "narration": "bread supply Dec",
+  "counterparty": "Ilorin Grand Hotel",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-014",
+  "date": "2026-12-06",
+  "amount": 330000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 06 Dec",
+  "source": "cash",
+  "note": "weekly cash book, page 12"
+ },
+ {
+  "id": "BNK-032",
+  "date": "2026-12-08",
+  "amount": 400000,
+  "type": "credit",
+  "narration": "cake order",
+  "counterparty": "Taiwo Ogunleye",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-033",
+  "date": "2026-12-09",
+  "amount": 720000,
+  "type": "debit",
+  "narration": "Flour purchase",
+  "counterparty": "Ilorin Flour Mills",
+  "source": "bank",
+  "receipt": "receipt_BNK-033.jpg"
+ },
+ {
+  "id": "BNK-034",
+  "date": "2026-12-10",
+  "amount": 700000,
+  "type": "credit",
+  "narration": "end of term party order",
+  "counterparty": "Unity Primary School",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-035",
+  "date": "2026-12-12",
+  "amount": 400000,
+  "type": "credit",
+  "narration": "bread order",
+  "counterparty": "Emmanuel Okafor",
+  "source": "bank"
+ },
+ {
+  "id": "CSH-015",
+  "date": "2026-12-13",
+  "amount": 290000,
+  "type": "credit",
+  "narration": "Cash sales, week ending 13 Dec",
+  "source": "cash",
+  "note": "weekly cash book, page 13"
+ }
+]

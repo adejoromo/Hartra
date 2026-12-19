@@ -1,0 +1,39 @@
+[
+ {
+  "id": "BNK-051",
+  "date": "2026-12-15",
+  "amount": 300000,
+  "type": "credit",
+  "narration": "",
+  "counterparty": "Ilorin Grand Hotel",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-052",
+  "date": "2026-12-15",
+  "amount": 95000,
+  "type": "credit",
+  "narration": "TRF",
+  "counterparty": "ZX Holdings",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-053",
+  "date": "2026-12-16",
+  "amount": 60000,
+  "type": "credit",
+  "narration": "",
+  "counterparty": "Mrs Okafor",
+  "source": "bank"
+ },
+ {
+  "id": "BNK-054",
+  "date": "2026-12-16",
+  "amount": 180000,
+  "type": "debit",
+  "narration": "Gas refill",
+  "counterparty": "Kwara Gas Depot",
+  "source": "bank",
+  "receipt": "receipt_BNK-054.jpg"
+ }
+]

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hartra</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="brand-mark" aria-hidden="true">H</span><span data-i="app.name">Hartra</span></h1>
+    <p data-i="app.tagline"></p>
+    <p class="banner sim" data-i="banner.simulated"></p>
+    <label class="lang"><span data-i="lang.label"></span>
+      <select id="lang"><option value="en">English</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option></select></label>
+    <p id="draft-note" class="banner guide hidden" data-i="banner.draft_translation"></p>
+  </header>
+
+  <main>
+    <section id="sync" class="screen active">
+      <h2 data-i="sync.title"></h2>
+      <p id="sync-counts" class="muted"></p>
+      <div class="sync-actions">
+        <button id="btn-sync" class="primary action-button" data-i="sync.bank"></button>
+        <button id="btn-simulate" class="action-button" data-i="sync.simulate"></button>
+        <button id="btn-run" class="primary action-button" aria-haspopup="dialog"
+                aria-controls="daily-check-dialog" data-i="sync.run"></button>
+      </div>
+      <p id="sync-status" class="status" role="status"></p>
+      <h3 data-i="sync.cash_title"></h3>
+      <button id="btn-manual-add" class="action-button secondary" type="button"
+              aria-haspopup="dialog" aria-controls="cash-dialog" data-i="sync.manual_add"></button>
+    </section>
+
+    <section id="transactions" class="screen">
+      <h2 data-i="tx.title"></h2>
+      <div id="tx-summary" class="summary-grid" aria-label="Transaction summary"></div>
+      <div class="transaction-tools">
+        <label class="search-field"><span data-i="tx.search"></span>
+          <input id="tx-search" type="search" autocomplete="off">
+        </label>
+        <div id="tx-filters" class="filter-list" aria-label="Filter transactions"></div>
+        <p id="tx-result-count" class="muted" aria-live="polite"></p>
+      </div>
+      <div id="tx-list"></div>
+    </section>
+
+    <section id="flagged" class="screen">
+      <h2 data-i="flag.title"></h2>
+      <div id="flag-body"></div>
+    </section>
+
+    <section id="estimate" class="screen">
+      <h2 data-i="est.title"></h2>
+      <p class="banner guide" data-i="banner.guidance"></p>
+      <button id="btn-refresh" data-i="est.refresh"></button>
+      <div id="est-body"></div>
+    </section>
+
+    <section id="approval" class="screen">
+      <h2 data-i="appr.title"></h2>
+      <p data-i="appr.explain"></p>
+      <div id="appr-body"></div>
+      <h3 data-i="aud.share_title"></h3>
+      <div class="card">
+        <p class="muted" data-i="aud.share_explain"></p>
+        <button id="btn-share"></button>
+        <p class="muted"><span data-i="aud.link"></span>: <a href="/auditor" target="_blank">/auditor</a></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="cash-dialog" class="modal" aria-labelledby="cash-dialog-title">
+    <div class="dialog-header">
+      <h2 id="cash-dialog-title" data-i="sync.cash_title"></h2>
+      <button type="button" class="dialog-close" data-close-dialog="cash-dialog" data-i="sync.close"></button>
+    </div>
+    <form id="cash-form" class="dialog-form">
+      <label><span data-i="sync.cash_date"></span><input name="date" required placeholder="2026-12-17"></label>
+      <label><span data-i="sync.cash_amount"></span><input name="amount" required inputmode="decimal"></label>
+      <label><span data-i="sync.cash_narration"></span><input name="narration"></label>
+      <label><span data-i="sync.cash_note"></span><input name="note"></label>
+      <p id="cash-status" class="status" role="status"></p>
+      <button type="submit" class="primary action-button" data-i="sync.cash_add"></button>
+    </form>
+  </dialog>
+
+  <dialog id="daily-check-dialog" class="modal" aria-labelledby="daily-check-title">
+    <div class="dialog-header">
+      <h2 id="daily-check-title" data-i="sync.run_title"></h2>
+      <button type="button" class="dialog-close" data-close-dialog="daily-check-dialog"
+              data-i="sync.close"></button>
+    </div>
+    <p id="daily-check-status" class="status" role="status"></p>
+    <div id="agent-summary" class="card hidden">
+      <h3 data-i="sync.agent_summary"></h3>
+      <pre id="agent-text"></pre>
+    </div>
+  </dialog>
+
+  <nav>
+    <button data-tab="sync" class="on" data-i="tab.sync"></button>
+    <button data-tab="transactions" data-i="tab.transactions"></button>
+    <button data-tab="flagged" data-i="tab.flagged"></button>
+    <button data-tab="estimate" data-i="tab.estimate"></button>
+    <button data-tab="approval" data-i="tab.approval"></button>
+  </nav>
+  <script src="/static/app.js"></script>
+</body>
+</html>

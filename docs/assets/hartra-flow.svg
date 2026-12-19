@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 320" role="img" aria-labelledby="title description">
+  <title id="title">How Hartra handles a transaction</title>
+  <desc id="description">Transactions move through intake, careful categorization, rule checks, and the audit ledger. Unclear items return to the owner for review.</desc>
+  <defs>
+    <linearGradient id="glow" x1="0" x2="1">
+      <stop offset="0" stop-color="#57d6c7"/>
+      <stop offset="1" stop-color="#93f0bd"/>
+    </linearGradient>
+    <radialGradient id="ambient">
+      <stop offset="0" stop-color="#183246" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#0b1420" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#152a39"/>
+      <stop offset="1" stop-color="#101c29"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .route { fill: none; stroke: #315466; stroke-width: 3; stroke-linecap: round; }
+      .flow { fill: none; stroke: url(#glow); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; animation: move 2.4s linear infinite; }
+      .card { fill: url(#card-fill); stroke: #345364; stroke-width: 1.5; }
+      .icon-ring { fill: #152b39; stroke: #477785; stroke-width: 1.5; }
+      .title { fill: #f2f7f5; font: 600 17px system-ui, sans-serif; }
+      .copy { fill: #a9bdc2; font: 13px system-ui, sans-serif; }
+      .number { fill: #7ce0c7; font: 600 12px system-ui, sans-serif; letter-spacing: 1px; }
+      .icon { fill: none; stroke: #8ce3cb; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-in-out infinite; }
+      .pulse-2 { animation-delay: .45s; }
+      .pulse-3 { animation-delay: .9s; }
+      @keyframes move { to { stroke-dashoffset: -56; } }
+      @keyframes pulse { 50% { opacity: .58; transform: scale(1.08); } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1040" height="320" rx="22" fill="#0b1420"/>
+  <ellipse cx="520" cy="150" rx="470" ry="180" fill="url(#ambient)"/>
+  <path d="M24 60H1016M24 258H1016" stroke="#1b3040" stroke-width="1"/>
+  <text x="54" y="43" fill="#91aeb7" font-family="system-ui, sans-serif" font-size="12" letter-spacing="2">THE HARTRA FLOW</text>
+  <text x="986" y="43" text-anchor="end" fill="#658593" font-family="system-ui, sans-serif" font-size="11" letter-spacing="1">EVIDENCE IN · CLARITY OUT</text>
+
+  <path class="route" d="M294 151H374M614 151H694"/>
+  <path class="flow" d="M294 151H374M614 151H694"/>
+
+  <g>
+    <rect class="card" x="54" y="82" width="240" height="138" rx="16"/>
+    <circle class="icon-ring pulse" cx="91" cy="122" r="20"/>
+    <path class="icon" d="M83 117h16M83 122h12M83 127h9"/>
+    <text class="number" x="80" y="166">01 / INTAKE</text>
+    <text class="title" x="80" y="190">Bring records in</text>
+    <text class="copy" x="80" y="208">Normalize · deduplicate · capture</text>
+  </g>
+
+  <g>
+    <rect class="card" x="374" y="82" width="240" height="138" rx="16"/>
+    <circle class="icon-ring pulse pulse-2" cx="411" cy="122" r="20"/>
+    <path class="icon" d="M403 122h16M411 114v16M405 116l12 12M417 116l-12 12"/>
+    <text class="number" x="400" y="166">02 / REVIEW</text>
+    <text class="title" x="400" y="190">Categorize carefully</text>
+    <text class="copy" x="400" y="208">Low confidence? Ask the owner.</text>
+  </g>
+
+  <g>
+    <rect class="card" x="694" y="82" width="292" height="138" rx="16"/>
+    <circle class="icon-ring pulse pulse-3" cx="731" cy="122" r="20"/>
+    <path class="icon" d="M723 114h16v16h-16zM727 118h8M727 122h8M727 126h5"/>
+    <text class="number" x="720" y="166">03 / GROUND</text>
+    <text class="title" x="720" y="190">Check rules &amp; keep a trail</text>
+    <text class="copy" x="720" y="208">Cited sources · code-based totals · audit</text>
+  </g>
+
+  <circle cx="334" cy="151" r="4" fill="#75ddc7" filter="url(#soft-glow)"/>
+  <circle cx="654" cy="151" r="4" fill="#75ddc7" filter="url(#soft-glow)"/>
+  <path d="M54 258H986" stroke="#1b3040" stroke-width="1"/>
+  <circle cx="72" cy="286" r="4" fill="#79dfc6"/>
+  <text x="86" y="290" fill="#a9bdc2" font-family="system-ui, sans-serif" font-size="12">UNCERTAIN ITEMS STAY WITH THE OWNER</text>
+  <text x="986" y="290" text-anchor="end" fill="#a9bdc2" font-family="system-ui, sans-serif" font-size="12">NEVER GUESSED · NEVER SENT WITHOUT APPROVAL</text>
+</svg>

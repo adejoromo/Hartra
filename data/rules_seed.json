@@ -1,0 +1,1276 @@
+{
+  "_meta": {
+    "description": "Rule seed for Hartra. Built only from the files in source_texts/md. Nothing is from memory. No entry is verified.",
+    "scope_file": "docs/scope.md",
+    "status_values": [
+      "needs confirmation",
+      "gap"
+    ],
+    "conflict_flag_note": "conflict_flag is 1 only when two supplied sources disagree. R1 and R2 share conflict_group 'small-business-threshold' but R1 is a gap, so the flag stays 0.",
+    "counts": {
+      "gap": 5,
+      "found": 10,
+      "partial": 5
+    },
+    "gap_note": "Rules 1, 8, 9, 12 and 13 were not found in the locally supplied source texts. The separate Nigeria Tax Act (No. 7 of 2025) may address some items; its user-provided URL is recorded, but the PDF has not been downloaded or reviewed. The Nigeria Tax Administration Act (No. 5) remains the local file."
+  },
+  "sources": [
+    {
+      "file": "Nigeria-Tax-Act-2025.md",
+      "title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "issuer": "Federal Government Printer, Lagos (Official Gazette No. 117, Vol. 112)",
+      "date": "2025-06-26 (gazetted); passed by both Houses 2025-05-28",
+      "pdf_pages": 93,
+      "structure": "section numbers (bold) and Chapter/Part headings; no page markers",
+      "used": true,
+      "note": "The local file is the Nigeria Tax Administration Act, 2025 (Act No. 5), despite its filename. The separate Nigeria Tax Act (Act No. 7) URL is recorded as another source and has not been reviewed.",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+    },
+    {
+      "file": "GUIDELINES_ON_TAX_REFUND_30_05_2026_85b67c6137.md",
+      "title": "Guidelines on Tax Refund, NRS Information Circular No. 2026/17",
+      "issuer": "Nigeria Revenue Service",
+      "date": "2026-06-29 (published, per the text)",
+      "pdf_pages": 11,
+      "structure": "numbered headings; no page markers",
+      "used": true,
+      "note": "Used only to show that exempt VAT items exist (para 11.4). Not a source for any rule on Ms. Bisi's obligations.",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+    },
+    {
+      "file": "Income_Tax_Transfer_Pricing_Regulations_2026_2f47d7618c.md",
+      "title": "Income Tax (Transfer Pricing) Regulations, 2026 (S.I. No. 51)",
+      "issuer": "Federal Government Printer, Lagos (Official Gazette No. 214)",
+      "date": "2026-11-11 (gazetted)",
+      "pdf_pages": 33,
+      "structure": "regulation numbers and Part headings; no page markers",
+      "used": true,
+      "note": "Used only as a corroborating six-year retention rule (reg 27) for R11.",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+    },
+    {
+      "file": "INCOME_TAX_COMMON_REPORTING_STANDARD_IMPLEMENTATION_AND_COMPLIANCE_GUIDELINES_a6e87563b8.md",
+      "title": "Income Tax (Common Reporting Standard) Implementation and Compliance Guidelines, 2026, NRS Information Circular No. 2026/24",
+      "issuer": "Nigeria Revenue Service",
+      "date": "2026-11-19 (published, per the text)",
+      "pdf_pages": 156,
+      "structure": "Parts and numbered paragraphs; no page markers",
+      "used": false,
+      "note": "Financial-institution reporting. No rule on the 20-rule list found here.",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+    },
+    {
+      "file": "Decommissioning_and_Abandonment_Fund_Tax_Deductible_fae8bb4be6.md",
+      "title": "Decommissioning and Abandonment Fund (Tax Deductibility) Regulations, 2026 (S.I. No. 49)",
+      "issuer": "Federal Government Printer, Lagos (Official Gazette No. 212)",
+      "date": "2026-11-10 (gazetted)",
+      "pdf_pages": 12,
+      "structure": "regulation numbers and Part headings; no page markers",
+      "used": false,
+      "note": "Petroleum decommissioning funds. Not relevant to any of the 20 rules.",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+    },
+    {
+      "file": "Nigeria-Tax-Act-2025-No-7.pdf",
+      "title": "Nigeria Tax Act, 2025 (Act No. 7; not yet reviewed)",
+      "issuer": "NRS-hosted PDF; document details not yet checked",
+      "date": null,
+      "pdf_pages": null,
+      "structure": "Not downloaded or reviewed",
+      "used": false,
+      "local_file": false,
+      "source_url": "https://www.nrs.gov.ng/uploads/NIGERIA_TAX_ACT_2025_ef6bb812a5.pdf",
+      "note": "User-provided direct URL for the separate Nigeria Tax Act. This is not the existing local Nigeria Tax Administration Act (Act No. 5); no rules have been extracted from it yet."
+    }
+  ],
+  "conversion_flags": [
+    "No file has page markers. Citations use section or regulation numbers. 'page' is recorded as n/a until the owner checks the PDF.",
+    "SOURCES.md is missing, so the existing documents are not marked current or superseded. The NRS catalogue URL is user-provided for existing documents; a direct URL for the separate Nigeria Tax Act (No. 7) is recorded, but its PDF has not been reviewed.",
+    "No commencement clause was found in the Act. Effective dates are recorded as 'not stated in source (owner to confirm)'. The 2025-06-26 date is the gazette date.",
+    "Headings are displaced from their sections (for example s.3(2) First Schedule, s.12, s.65-67, s.88). Quotes are tied to the section number, not the nearest heading.",
+    "Sentences are split across paragraphs (for example s.31(3), s.34(4)). The quote checker normalises whitespace and markdown before matching.",
+    "The table of contents is misaligned (titles and numbers shifted). It was not used.",
+    "s.65(1)(a) reads 'shall beadded thereto' (probable conversion error). The quote used stops before it.",
+    "Headings for s.103 and s.104 are merged into one line.",
+    "s.147 'Taxable Goods and Services' says 'Part IV of Chapter 7', while s.144(3)(c) says 'Part IV of Chapter Eight' of the Nigeria Tax Act. Either the Act is inconsistent or the conversion is wrong. The PDF must settle it. Affects R8 and R9 only as pointers.",
+    "s.22(8) exempts a person 'granted exemption in subsection (5)' from ss.100 and 102, but subsection (5) is the opt-out. The meaning is unclear and was not relied on.",
+    "The Act uses 'small company' (ss.11, 22(7)) but defines only 'Small Business' (s.147). Whether they are the same is for the PDF and the tax office.",
+    "Money is written 'N100,000,000.00' (no naira sign) in the Act. Quotes keep the source form.",
+    "The refund circular's file name says 30_05_2026 but its text says published 29 June 2026. Orphaned list markers appear at lines 215-217 and 253-255.",
+    "Tables: none of the quoted passages is a table. The only tables (refund circular para 16 and the Act's explanatory memorandum) were not used.",
+    "Garbled numbers: none seen in the quoted passages. Every figure in a quote was read from the source line and is machine-checked by scripts/check_quotes.py."
+  ],
+  "entries": [
+    {
+      "id": "R1",
+      "rule_no": 1,
+      "title": "Small-company threshold, version A (50 million turnover, as named in docs/scope.md)",
+      "coverage": "gap",
+      "text": "GAP: not found in the supplied source texts.",
+      "quote": null,
+      "source_title": null,
+      "source_file": null,
+      "section": null,
+      "section_ref": null,
+      "page": null,
+      "source_url": null,
+      "published_date": null,
+      "effective_date": null,
+      "version": null,
+      "status": "gap",
+      "conflict_flag": 0,
+      "conflict_group": "small-business-threshold",
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "gap_reason": "Not found in any local file in source_texts/md. The only turnover threshold for a small business in the supplied files is the s.147 definition (entry R2). The only occurrence of N50,000,000 in the files is s.29(1)(a) of the Act, a monthly transaction-reporting limit for banks, which is not a business threshold. The separate Nigeria Tax Act (No. 7 of 2025) has a source URL recorded, but its PDF has not been downloaded or reviewed.",
+      "references": [
+        {
+          "purpose": "NOT a threshold: the only N50,000,000 in the sources (bank reporting of individual customers)",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.29(1)(a)",
+          "section_ref": {
+            "unit": "section",
+            "number": 29
+          },
+          "quote": "an individual, where the cumulative transactions in a month amount to N50,000,000.00 or more",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R2"
+      ],
+      "notes": null
+    },
+    {
+      "id": "R2",
+      "rule_no": 2,
+      "title": "Small-company threshold, version B (100 million turnover, fixed assets cap)",
+      "coverage": "found",
+      "text": "The Act defines a Small Business as a business with gross turnover of N100,000,000.00 or less per annum and total fixed assets of not more than N250,000,000.00. The wording is 'not more than', whereas docs/scope.md says 'under'.",
+      "quote": "means a business that earns gross turnover of N100,000,000.00 or less per annum with total fixed assets not more than N250,000,000.00",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.147 (Interpretation), definition of \"Small Business\"",
+      "section_ref": {
+        "unit": "section",
+        "number": 147
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": "small-business-threshold",
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "terminology: 'small company' is used in the Act but only 'Small Business' is defined",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.11(1)(b) proviso",
+          "section_ref": {
+            "unit": "section",
+            "number": 11
+          },
+          "quote": "Provided that the return of a small company may contain a statement of accounts attested to by the taxpayer in place of audited financial statements;",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R1",
+        "R3"
+      ],
+      "notes": "Paired with gap R1. A conflict between two versions cannot be confirmed because version A is not in the sources, so conflict_flag stays 0. The Step 5 threshold behaviour for a missing version needs the owner's decision.",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R3",
+      "rule_no": 3,
+      "title": "Professional services exclusion from the small business definition",
+      "coverage": "found",
+      "text": "A business that provides professional services is not classified as a small business, whatever its turnover. The Act does not say in this definition what counts as a professional service.",
+      "quote": "provided that any business providing professional services shall not be classified as a small business",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.147 (Interpretation), definition of \"Small Business\"",
+      "section_ref": {
+        "unit": "section",
+        "number": 147
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": "small-business-threshold",
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": "No definition of 'professional services' found in the supplied files.",
+      "references": [],
+      "related": [
+        "R2"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R4",
+      "rule_no": 4,
+      "title": "How turnover is measured (period and what income counts)",
+      "coverage": "partial",
+      "text": "The Small Business definition measures 'gross turnover' 'per annum'. For the threshold test, the Act excludes two kinds of taxable supply: the sale of a capital asset, and supplies made solely because the business is sold or permanently stops trading.",
+      "quote": "In determining whether a person meets the threshold of being a small company, the value of the following taxable supplies shall be excluded : (a) supply of a capital asset of the person ; and (b) supply made solely as a consequence of the person selling the whole or a part of its business or permanently ceasing to carry on business.",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.22(7) (Returns for Value Added Tax)",
+      "section_ref": {
+        "unit": "section",
+        "number": 22
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": "The Act does not say whether 'per annum' means the calendar year or the accounting year, or which receipts count as gross turnover beyond the two exclusions. The exclusions are stated in the VAT section only.",
+      "references": [
+        {
+          "purpose": "'Calendar year' is defined, but the Small Business definition does not say it is the measuring period",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.147 (Interpretation), definition of \"Calendar year\"",
+          "section_ref": {
+            "unit": "section",
+            "number": 147
+          },
+          "quote": "means a period of 12 months commencing from 1 January and ending 31 December",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R2"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R5",
+      "rule_no": 5,
+      "title": "What happens when a business crosses the threshold during the year",
+      "coverage": "partial",
+      "text": "A business that stops being a small business must file monthly VAT returns.",
+      "quote": "A business, upon ceasing to be a small business, shall file monthly VAT returns.",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.22(6) (Returns for Value Added Tax)",
+      "section_ref": {
+        "unit": "section",
+        "number": 22
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": "Nothing found on mid-year crossing, on the date the change takes effect, or on income tax. The rule covers VAT returns only.",
+      "references": [],
+      "related": [
+        "R2",
+        "R7"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R6",
+      "rule_no": 6,
+      "title": "VAT registration requirement",
+      "coverage": "partial",
+      "text": "The Act treats registration, charging VAT and filing VAT returns as an exemption that applies to a small business, which may opt out by written notice to the Service (the Nigeria Revenue Service). This is the only VAT registration wording in the supplied files.",
+      "quote": "A small business may, subject to a written notice addressed to the Service, choose to opt out of the exemption granted to small businesses under this Part including registration, charging of tax on its taxable supplies and filing of returns.",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.22(5) (Returns for Value Added Tax)",
+      "section_ref": {
+        "unit": "section",
+        "number": 22
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": "The rule that requires a business to register for VAT, and any registration threshold or deadline, is not in the local source files. The source URL for the Nigeria Tax Act (No. 7 of 2025) is recorded, but its PDF has not yet been reviewed.",
+      "references": [],
+      "related": [
+        "R7",
+        "R17"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R7",
+      "rule_no": 7,
+      "title": "VAT filing exemption for small businesses",
+      "coverage": "found",
+      "text": "The duty to file monthly VAT returns does not apply to a small business. A small business may opt out of the exemption by written notice to the Service.",
+      "quote": "The provision of subsection (1) of this section shall not apply to a small business.",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.22(4) (Returns for Value Added Tax)",
+      "section_ref": {
+        "unit": "section",
+        "number": 22
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "opt-out of the exemption",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.22(5)",
+          "section_ref": {
+            "unit": "section",
+            "number": 22
+          },
+          "quote": "A small business may, subject to a written notice addressed to the Service, choose to opt out of the exemption granted to small businesses under this Part including registration, charging of tax on its taxable supplies and filing of returns.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "consequence stated for the exemption (wording is odd, see notes)",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.22(8)",
+          "section_ref": {
+            "unit": "section",
+            "number": 22
+          },
+          "quote": "A taxable person granted exemption in subsection (5) of this section is exempt from the provisions of sections 100 and 102 of this Act and section 151 of the Nigeria Tax Act.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R2",
+        "R5",
+        "R6"
+      ],
+      "notes": "Source wording to check in the PDF: s.22(8) says the person 'granted exemption in subsection (5)' is exempt from ss.100 and 102 (failure to register, failure to keep books). Subsection (5) is the opt-out, not the exemption, so the intended meaning is unclear. Section 151 of the Nigeria Tax Act has not yet been reviewed from the recorded source URL. Do not tell the owner she is exempt from the books penalty.",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R8",
+      "rule_no": 8,
+      "title": "VAT rate",
+      "coverage": "gap",
+      "text": "GAP: not found in the supplied source texts.",
+      "quote": null,
+      "source_title": null,
+      "source_file": null,
+      "section": null,
+      "section_ref": null,
+      "page": null,
+      "source_url": null,
+      "published_date": null,
+      "effective_date": null,
+      "version": null,
+      "status": "gap",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "gap_reason": "No VAT rate appears in the local source files. The Act defers to the Nigeria Tax Act (No. 7 of 2025), whose source URL is recorded but whose PDF has not yet been reviewed. The refund circular refers to 'VAT charged and the rate' on a tax invoice (s.15 h) but states no rate.",
+      "references": [
+        {
+          "purpose": "VAT is administered by the NRS",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.3(1)(a)(v)",
+          "section_ref": {
+            "unit": "section",
+            "number": 3
+          },
+          "quote": "as contained in this Act including, development levy, tax payable by non-resident persons, tax to be paid by companies carrying out specialised trade or business as contained in this Act, tax of income from petroleum operations, value added tax, economic development tax incentive, and exemption from value added tax;",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "the taxable goods and services are defined in the Nigeria Tax Act, not here",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.147 (Interpretation), definition of \"Taxable Goods and Services\"",
+          "section_ref": {
+            "unit": "section",
+            "number": 147
+          },
+          "quote": "is as defined in Part IV of Chapter 7 of Nigeria Tax Act",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [],
+      "notes": "The Act points to Part IV of Chapter 7 (s.147) and Part IV of Chapter Eight (s.144(3)(c)) of the Nigeria Tax Act. The two references differ; check the PDF."
+    },
+    {
+      "id": "R9",
+      "rule_no": 9,
+      "title": "VAT-exempt items (relevant to food and bakery goods)",
+      "coverage": "gap",
+      "text": "GAP: not found in the supplied source texts.",
+      "quote": null,
+      "source_title": null,
+      "source_file": null,
+      "section": null,
+      "section_ref": null,
+      "page": null,
+      "source_url": null,
+      "published_date": null,
+      "effective_date": null,
+      "version": null,
+      "status": "gap",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "gap_reason": "No list of VAT-exempt items appears in the local source files, and no file mentions bread, bakery goods or food. The Act and the refund circular only say that such a list exists in the Nigeria Tax Act (No. 7 of 2025), whose source URL is recorded but whose PDF has not yet been reviewed.",
+      "references": [
+        {
+          "purpose": "the list is in the Nigeria Tax Act and can be changed by the Minister",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.144(3)(c)",
+          "section_ref": {
+            "unit": "section",
+            "number": 144
+          },
+          "quote": "amend, vary or modify the list set out in Part IV of Chapter Eight of Nigeria Tax Act with respect to Value Added Tax",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "exempt items exist, but none are named",
+          "source_file": "GUIDELINES_ON_TAX_REFUND_30_05_2026_85b67c6137.md",
+          "section": "paragraph 11.4 (VAT paid on exempt items)",
+          "section_ref": {
+            "unit": "heading",
+            "number": "11.4"
+          },
+          "quote": "Input VAT incurred on exempt items cannot be claimed against output VAT, hence it should be expensed in the income statement.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R8"
+      ],
+      "notes": "The Act points to Part IV of Chapter 7 (s.147) and Part IV of Chapter Eight (s.144(3)(c)) of the Nigeria Tax Act. The two references differ; check the PDF."
+    },
+    {
+      "id": "R10",
+      "rule_no": 10,
+      "title": "Duty to keep books and records",
+      "coverage": "found",
+      "text": "Every person must keep books or records of accounts, whether or not the person is liable to pay tax. The records must hold enough information about all relevant transactions to work out the tax liability, and must be in English.",
+      "quote": "Every person, including a company granted exemption from incorporation, shall, whether or not the person is liable to pay tax, maintain books or records of accounts.",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.31(1) (Books of Account)",
+      "section_ref": {
+        "unit": "section",
+        "number": 31
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "content of the records",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.31(2)",
+          "section_ref": {
+            "unit": "section",
+            "number": 31
+          },
+          "quote": "The books or records of accounts shall contain sufficient information or data of all relevant transactions for the ascertainment of the person's tax liability.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "language of the records",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.31(3)",
+          "section_ref": {
+            "unit": "section",
+            "number": 31
+          },
+          "quote": "shall be in English language and shall, for the purpose of tax, be consistent with the format that may be prescribed by the relevant tax authority",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R11",
+        "R16"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R11",
+      "rule_no": 11,
+      "title": "How long records must be kept",
+      "coverage": "found",
+      "text": "Books and records must be kept for not less than six years after the year of assessment to which the income relates.",
+      "quote": "Any book or record required to be kept under this section shall be kept for a period not less than six years after the year of assessment in which the income relates.",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.31(5) (Books of Account)",
+      "section_ref": {
+        "unit": "section",
+        "number": 31
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "corroborating six-year rule, but in transfer-pricing regulations that apply to connected-person transactions; not used as the primary source for Ms. Bisi",
+          "source_file": "Income_Tax_Transfer_Pricing_Regulations_2026_2f47d7618c.md",
+          "section": "regulation 27 (Retention of documents)",
+          "section_ref": {
+            "unit": "regulation",
+            "number": 27
+          },
+          "quote": "are to be retained for not less than six years after the year of assessment in which the records or returns relate",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R10"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R12",
+      "rule_no": 12,
+      "title": "Evidence needed to support an expense claim",
+      "coverage": "gap",
+      "text": "GAP: not found in the supplied source texts.",
+      "quote": null,
+      "source_title": null,
+      "source_file": null,
+      "section": null,
+      "section_ref": null,
+      "page": null,
+      "source_url": null,
+      "published_date": null,
+      "effective_date": null,
+      "version": null,
+      "status": "gap",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "gap_reason": "No provision on the evidence needed for an expense claim, and no receipt rule, appears in the local source files. The closest text is the general requirement that records contain 'sufficient information' (s.31(2)). The Nigeria Tax Act (No. 7 of 2025) source URL is recorded but its PDF has not yet been reviewed. The refund circular lists invoice contents (s.15) for VAT refund claims only, which is a different matter.",
+      "references": [
+        {
+          "purpose": "closest provision: a general record-content rule, NOT an evidence rule for expenses",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.31(2)",
+          "section_ref": {
+            "unit": "section",
+            "number": 31
+          },
+          "quote": "The books or records of accounts shall contain sufficient information or data of all relevant transactions for the ascertainment of the person's tax liability.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R10",
+        "R13"
+      ],
+      "notes": null
+    },
+    {
+      "id": "R13",
+      "rule_no": 13,
+      "title": "Treatment of cash transactions and undocumented payments",
+      "coverage": "gap",
+      "text": "GAP: not found in the supplied source texts.",
+      "quote": null,
+      "source_title": null,
+      "source_file": null,
+      "section": null,
+      "section_ref": null,
+      "page": null,
+      "source_url": null,
+      "published_date": null,
+      "effective_date": null,
+      "version": null,
+      "status": "gap",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "gap_reason": "No provision on cash transactions or undocumented payments appears in the Act (the word 'cash' does not occur in it). The word 'undocumented' appears only in the Common Reporting Standard guidelines, where it means an undocumented financial account held at a bank, which is unrelated to this rule and was not used.",
+      "references": [
+        {
+          "purpose": "closest provision: a general record-content rule, NOT a cash or undocumented payment rule",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.31(2)",
+          "section_ref": {
+            "unit": "section",
+            "number": 31
+          },
+          "quote": "The books or records of accounts shall contain sufficient information or data of all relevant transactions for the ascertainment of the person's tax liability.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R10",
+        "R12"
+      ],
+      "notes": null
+    },
+    {
+      "id": "R14",
+      "rule_no": 14,
+      "title": "Annual return filing deadline",
+      "coverage": "found",
+      "text": "A company that has been in business for more than 18 months files its annual self-assessment return not more than six months after the end of its accounting year. A newly incorporated company files within 18 months of incorporation or six months after the end of its first accounting period, whichever is earlier.",
+      "quote": "in the case of a company that has been in business for more than 18 months, not more than six months after the end of its accounting year",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.11(5)(a) (Income Tax returns for Companies)",
+      "section_ref": {
+        "unit": "section",
+        "number": 11
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "deadline for a newly incorporated company",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.11(5)(b)",
+          "section_ref": {
+            "unit": "section",
+            "number": 11
+          },
+          "quote": "in the case of a newly incorporated company, within 18 months from the date of its incorporation or not later than six months after the end of its first accounting period, whichever is earlier",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "who must file, and where",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.11(1)",
+          "section_ref": {
+            "unit": "section",
+            "number": 11
+          },
+          "quote": "shall file a self-assessment return with the Service in the prescribed form at least once a year",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R15",
+        "R20"
+      ],
+      "notes": "Ms. Bisi's company was registered three months ago, so the newly-incorporated limb (s.11(5)(b)) is the one that may apply. The Act is clear that a company must file whether or not it is liable to pay tax.",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R15",
+      "rule_no": 15,
+      "title": "Late filing penalty",
+      "coverage": "found",
+      "text": "A taxable person who fails to file returns, or knowingly files incomplete or inaccurate returns, pays an administrative penalty of N100,000.00 for the first month and N50,000.00 for each further month the failure continues.",
+      "quote": "A taxable person who fails or refuses to file returns or knowingly files incomplete or inaccurate returns to the relevant tax authority in accordance with the provisions of this Act, shall be liable to pay an administrative penalty of",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.101 (Failure to file returns)",
+      "section_ref": {
+        "unit": "section",
+        "number": 101
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "first-month amount",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.101(a)",
+          "section_ref": {
+            "unit": "section",
+            "number": 101
+          },
+          "quote": "N100,000.00 in the first month in which the failure occurs",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "amount for each later month",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.101(b)",
+          "section_ref": {
+            "unit": "section",
+            "number": 101
+          },
+          "quote": "N50,000.00 for each subsequent month in which the failure continues",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "separate penalty for late PAYMENT of tax, not for late filing",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.65(1)(a) (Penalty and interest for non-payment of tax)",
+          "section_ref": {
+            "unit": "section",
+            "number": 65
+          },
+          "quote": "a sum equal to ten percent of the amount of the tax payable",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R14",
+        "R16"
+      ],
+      "notes": "s.101 applies to any 'taxable person', not only companies. The Act does not say whether the penalty is capped.",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R16",
+      "rule_no": 16,
+      "title": "Penalty for failing to keep records or for under-declaring",
+      "coverage": "found",
+      "text": "A company that fails to keep accounts, books and records, or fails to provide them on request, pays an administrative penalty of N50,000.00 (N10,000.00 for a person other than a company). A person who does not declare the true amount of income or tax in a self-assessed return owes the outstanding tax from the due date, with penalty and interest.",
+      "quote": "fails to keep accounts, books and records of business transactions and income, to allow for the correct ascertainment of tax and filing of returns to the relevant tax authority",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.102 (Failure to keep books)",
+      "section_ref": {
+        "unit": "section",
+        "number": 102
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "amount for a company",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.102(b)(ii)",
+          "section_ref": {
+            "unit": "section",
+            "number": 102
+          },
+          "quote": "in the case of a company, N50,000.00.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "amount for a person other than a company",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.102(b)(i)",
+          "section_ref": {
+            "unit": "section",
+            "number": 102
+          },
+          "quote": "a person other than a company, N10,000.00",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "under-declaring in a self-assessed return",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.34(5)",
+          "section_ref": {
+            "unit": "section",
+            "number": 34
+          },
+          "quote": "Where the taxable person fails to declare the true and correct amount of income or tax payable in its self-assessed tax returns, the taxable person is liable to pay any outstanding tax from the due date of the returns.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "penalty and interest on the outstanding tax",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.34(6)",
+          "section_ref": {
+            "unit": "section",
+            "number": 34
+          },
+          "quote": "The outstanding tax shall be subject to penalty and interest, in accordance with the provisions of this Act or other relevant tax law from the date the return becomes due.",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R10",
+        "R11",
+        "R15"
+      ],
+      "notes": "The Act does not say whether the s.102 amount is a one-off or repeats. s.22(8) may remove this penalty for a small business that opts out of the exemption; see the note on R7 before relying on that.",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R17",
+      "rule_no": 17,
+      "title": "Tax identification number requirement",
+      "coverage": "found",
+      "text": "Every taxable person must register with the relevant tax authority and obtain a Taxpayer Identification (Tax ID). The Tax ID must be stated on returns and documents used for tax compliance, and banks must make it a condition of opening or operating an account.",
+      "quote": "Every taxable person shall register with the relevant tax authority and obtain a Taxpayer Identification",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.4 (Taxable person)",
+      "section_ref": {
+        "unit": "section",
+        "number": 4
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "Tax ID must appear on returns and documents",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.8(1)(a)",
+          "section_ref": {
+            "unit": "section",
+            "number": 8
+          },
+          "quote": "stated on a return, notice, correspondence or documents submitted, lodged, or used for the purposes of tax compliance",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "banks must require a Tax ID",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.8(2)",
+          "section_ref": {
+            "unit": "section",
+            "number": 8
+          },
+          "quote": "shall make the provision of a tax ID precondition for opening any account or operating an exiting account",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "penalty for failing to register",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.100(1)",
+          "section_ref": {
+            "unit": "section",
+            "number": 100
+          },
+          "quote": "N50,000 in the first month in which the failure occurs",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R20"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R18",
+      "rule_no": 18,
+      "title": "Taxes collected by the federal revenue service (Nigeria Revenue Service)",
+      "coverage": "found",
+      "text": "The Nigeria Revenue Service has exclusive responsibility to administer taxes on companies, and value added tax. It also has power to administer income tax, stamp duties and tax incentives.",
+      "quote": "have exclusive responsibility to administer taxes : (i) on companies,",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.3(1)(a)(i) (Jurisdiction of tax authorities)",
+      "section_ref": {
+        "unit": "section",
+        "number": 3
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": null,
+      "references": [
+        {
+          "purpose": "VAT is among the NRS's exclusive responsibilities",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.3(1)(a)(v)",
+          "section_ref": {
+            "unit": "section",
+            "number": 3
+          },
+          "quote": "value added tax, economic development tax incentive, and exemption from value added tax;",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "taxes the NRS has power to administer",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.3(1)(b)",
+          "section_ref": {
+            "unit": "section",
+            "number": 3
+          },
+          "quote": "have power to administer the following taxes — (i) income tax, (ii) taxation of income from petroleum, (iii) stamp duties, (iv) value added tax, and (v) tax incentives ;",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "the Service means the NRS",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.147 (Interpretation), definition of \"Service\"",
+          "section_ref": {
+            "unit": "section",
+            "number": 147
+          },
+          "quote": "means the Nigeria Revenue Service established by the Nigeria Revenue Service (Establishment) Act",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R19",
+        "R20"
+      ],
+      "notes": "This entry is the stated basis for the 'confirm with' office on most other rules. It rests on a company being the taxpayer (docs/scope.md assumes a CAC-registered limited company).",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R19",
+      "rule_no": 19,
+      "title": "Taxes collected by the Kwara State Internal Revenue Service",
+      "coverage": "partial",
+      "text": "Each State has a State Internal Revenue Service. It assesses individuals, estates, trusts, communities and families, and assesses and collects taxes due to the State Government. The Act names no specific taxes for the State Service, and does not mention Kwara.",
+      "quote": "assess, collect, account and enforce payment of taxes as may be due to the State Government or any of its agencies",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.88(b) (Functions of the State Service)",
+      "section_ref": {
+        "unit": "section",
+        "number": 88
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Kwara State Internal Revenue Service (State Service, s.87)",
+      "confirm_with_basis": "R19",
+      "missing": "Nothing Kwara-specific. The files do not list which taxes the State Service collects from a company, and s.3(1)(a)(i) gives the NRS exclusive responsibility for companies. Whether any local tax applies to Ms. Bisi's stall is not answered by these sources.",
+      "references": [
+        {
+          "purpose": "a State Service exists in each State",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.87(1)",
+          "section_ref": {
+            "unit": "section",
+            "number": 87
+          },
+          "quote": "there is established for each State, the State Internal Revenue Service (State Service)",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "State tax authority responsibility for resident individuals",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.3(2)(a)",
+          "section_ref": {
+            "unit": "section",
+            "number": 3
+          },
+          "quote": "the administration of taxes for resident individuals in respect of —",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "State Service assesses individuals",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.88(a)",
+          "section_ref": {
+            "unit": "section",
+            "number": 88
+          },
+          "quote": "assess individuals, estates, trusts and settlements, communities and families",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R18"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "R20",
+      "rule_no": 20,
+      "title": "Obligations that follow CAC company registration (tax ID, filing duties)",
+      "coverage": "partial",
+      "text": "The Act does not mention the CAC. It defines a Company by reference to the Companies and Allied Matters Act. Once a business is a company, it must file an annual self-assessment return whether or not it owes tax, and the Tax ID (R17) and record-keeping (R10) duties apply to it.",
+      "quote": "Every company, including a company granted exemption from incorporation, whether or not it is liable to pay tax under Nigeria Tax Act or any other tax law, for a year of assessment, with or without notice from the Service, shall file a self-assessment return with the Service in the prescribed form at least once a year",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.11(1) (Income Tax returns for Companies)",
+      "section_ref": {
+        "unit": "section",
+        "number": 11
+      },
+      "page": "n/a: no page markers in the markdown (PDF page to be added when the owner verifies)",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "conflict_group": null,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "R18",
+      "missing": "No provision links CAC registration to Tax ID issuance or to a deadline for registering for tax. The duties come from ss.4, 11 and 31, not from the CAC step.",
+      "references": [
+        {
+          "purpose": "who counts as a company",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.147 (Interpretation), definition of \"Company\"",
+          "section_ref": {
+            "unit": "section",
+            "number": 147
+          },
+          "quote": "means a company as defined under the Companies and Allied Matters Act and a corporate body that may be formed under any other written law",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        },
+        {
+          "purpose": "the tax authority may register a person who has not applied",
+          "source_file": "Nigeria-Tax-Act-2025.md",
+          "section": "s.7(3)",
+          "section_ref": {
+            "unit": "section",
+            "number": 7
+          },
+          "quote": "may, based on the information available to it, register and issue a Tax ID to a person who should apply for a Tax ID but failed to do so",
+          "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals"
+        }
+      ],
+      "related": [
+        "R10",
+        "R14",
+        "R17"
+      ],
+      "notes": null,
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    }
+  ],
+  "supplemental_entries": [
+    {
+      "id": "S1",
+      "related": [
+        "R1"
+      ],
+      "title": "Financial-institution reporting threshold for individual monthly transactions",
+      "coverage": "found",
+      "text": "Financial institutions must report individuals' cumulative transactions of N50,000,000.00 or more in a month. This is a bank-reporting threshold, not a small-business eligibility threshold.",
+      "quote": "an individual, where the cumulative transactions in a month amount to N50,000,000.00 or more",
+      "source_title": "Nigeria Tax Administration Act, 2025 (Act No. 5)",
+      "source_file": "Nigeria-Tax-Act-2025.md",
+      "section": "s.29(1)(a) (financial institution reporting)",
+      "section_ref": {
+        "unit": "section",
+        "number": 29
+      },
+      "page": "24",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2025-06-26",
+      "effective_date": "2025-06-26",
+      "version": "Official Gazette No. 117, Vol. 112, Lagos, 26 June 2025",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "s.3(1)",
+      "references": [],
+      "scope_note": "This provision requires financial institutions to report certain individual transactions. It is not a small-company or small-business threshold and must not be used by the threshold estimator.",
+      "effective_date_basis": "Commencement line in the Act header: '[26th June, 2025]'. Owner to confirm against the PDF."
+    },
+    {
+      "id": "S2",
+      "related": [
+        "R8"
+      ],
+      "title": "VAT-refund invoices must state VAT charged and the rate",
+      "coverage": "found",
+      "text": "A tax invoice submitted to support a VAT refund request is expected to state VAT charged and the rate. The guideline does not provide the numeric VAT rate.",
+      "quote": "h. VAT charged and the rate.",
+      "source_title": "Guidelines on Tax Refund, NRS Information Circular No. 2026/17",
+      "source_file": "GUIDELINES_ON_TAX_REFUND_30_05_2026_85b67c6137.md",
+      "section": "15.0 Tax invoice to support VAT refund",
+      "section_ref": {
+        "unit": "heading",
+        "number": "15.0"
+      },
+      "page": "10",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2026-06-29",
+      "effective_date": "2026-06-29",
+      "version": "NRS Information Circular No. 2026/17, published 29 June 2026",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "the cited refund guideline",
+      "references": [],
+      "scope_note": "This invoice-content requirement is for VAT refund requests. It does not establish a VAT rate.",
+      "effective_date_basis": "Source states no commencement date; the publication date is shown, not an effective date. Owner to confirm."
+    },
+    {
+      "id": "S3",
+      "related": [
+        "R9"
+      ],
+      "title": "Input VAT on exempt items is expensed",
+      "coverage": "found",
+      "text": "Input VAT incurred on exempt items cannot be claimed against output VAT and should be expensed in the income statement.",
+      "quote": "Input VAT incurred on exempt items cannot be claimed against output VAT, hence it should be expensed in the income statement.",
+      "source_title": "Guidelines on Tax Refund, NRS Information Circular No. 2026/17",
+      "source_file": "GUIDELINES_ON_TAX_REFUND_30_05_2026_85b67c6137.md",
+      "section": "11.4 VAT paid on exempt items",
+      "section_ref": {
+        "unit": "heading",
+        "number": "11.4"
+      },
+      "page": "8",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2026-06-29",
+      "effective_date": "2026-06-29",
+      "version": "NRS Information Circular No. 2026/17, published 29 June 2026",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "the cited refund guideline",
+      "references": [],
+      "scope_note": "This states how input VAT on exempt items is treated; it does not identify which goods are exempt or establish that bakery goods qualify.",
+      "effective_date_basis": "Source states no commencement date; the publication date is shown, not an effective date. Owner to confirm."
+    },
+    {
+      "id": "S4",
+      "related": [
+        "R12"
+      ],
+      "title": "Tax refund applications require supporting documents",
+      "coverage": "found",
+      "text": "A tax refund application must be accompanied by relevant supporting documents. This is a refund-claim requirement, not a general rule for evidence supporting ordinary business expense deductions.",
+      "quote": "The application should be accompanied by relevant documents in support of the claim.",
+      "source_title": "Guidelines on Tax Refund, NRS Information Circular No. 2026/17",
+      "source_file": "GUIDELINES_ON_TAX_REFUND_30_05_2026_85b67c6137.md",
+      "section": "5.0 Refund application procedure, para. 2",
+      "section_ref": {
+        "unit": "heading",
+        "number": "5.0"
+      },
+      "page": "3",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2026-06-29",
+      "effective_date": "2026-06-29",
+      "version": "NRS Information Circular No. 2026/17, published 29 June 2026",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "the cited refund guideline",
+      "references": [],
+      "scope_note": "Applies to tax refund applications only; it does not fill the original gap about evidence for ordinary expense claims.",
+      "effective_date_basis": "Source states no commencement date; the publication date is shown, not an effective date. Owner to confirm."
+    },
+    {
+      "id": "S5",
+      "related": [
+        "R13"
+      ],
+      "title": "Transfer-pricing records include cashbooks and supporting records",
+      "coverage": "found",
+      "text": "Under the transfer-pricing regulations, records including cashbooks, journals, bank statements, invoices, and other listed records must be retained for at least six years after the relevant assessment year.",
+      "quote": "Records including returns, ledgers, cashbooks, journals, cheque books, bank statements, deposit slips, paid cheques, invoices, stock list, contracts, all other books of account, and data relating to any trade carried out by the taxpayer, inclusive of recorded details and analysis from which the taxpayer’s returns were prepared for assessment of taxes, are to be retained for not less than six years after the year of assessment in which the records or returns relate.",
+      "source_title": "Income Tax (Transfer Pricing) Regulations, 2026 (S.I. No. 51)",
+      "source_file": "Income_Tax_Transfer_Pricing_Regulations_2026_2f47d7618c.md",
+      "section": "regulation 27 (Retention of documents)",
+      "section_ref": {
+        "unit": "regulation",
+        "number": 27
+      },
+      "page": "22",
+      "source_url": "https://www.nrs.gov.ng/taxpayer-services/tax-guides-and-manuals",
+      "published_date": "2026-11-11",
+      "effective_date": "2026-08-31",
+      "version": "Official Gazette No. 214, 11 November 2026",
+      "status": "needs confirmation",
+      "conflict_flag": 0,
+      "confirm_with": "Nigeria Revenue Service (NRS)",
+      "confirm_with_basis": "the cited transfer-pricing regulation",
+      "references": [],
+      "scope_note": "This is a transfer-pricing records-retention provision. It does not establish a general rule for cash payments and should only be applied where the transfer-pricing regulations are relevant.",
+      "effective_date_basis": "Commencement line in the Regulations: '[31st Day of August, 2026]'. Owner to confirm against the PDF."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hartra: auditor view</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Hartra</h1>
+    <p data-i="aud.title"></p>
+    <p class="banner sim" data-i="banner.simulated"></p>
+  </header>
+  <main>
+    <p class="banner guide" data-i="aud.readonly"></p>
+    <p class="banner guide" data-i="banner.guidance"></p>
+    <div id="body"></div>
+  </main>
+  <script>
+    "use strict";
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    (async () => {
+      const lang = localStorage.getItem("hartra.lang") || "en";
+      const S = await (await fetch(`/i18n/${lang}.json`)).json();
+      const t = (k) => S[k] || k;
+      document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = t(el.dataset.i); });
+      const r = await fetch("/api/auditor/view");
+      if (!r.ok) { document.getElementById("body").innerHTML = `<div class="card ask">${esc(t("aud.denied"))}</div>`; return; }
+      const d = await r.json();
+      const e = d.estimate.estimate;
+      const row = (l, v) => `<div class="row"><span>${t(l)}</span><strong>${esc(v)}</strong></div>`;
+      document.getElementById("body").innerHTML = `
+        <div class="card"><h3>${t("est.threshold")}</h3><span class="badge confirm">${esc(S[{ "likely qualifies": "state.qualifies", "likely does not qualify": "state.not", "confirm with the tax office": "state.confirm" }[e.threshold_state]] || e.threshold_state)}</span>
+          <ul>${e.threshold_reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="card">${row("est.turnover", e.turnover)}${row("est.annualised", e.annualised_turnover)}${row("est.fixed_assets", e.fixed_assets)}
+          ${row("est.expenses", e.expenses)}${row("est.net", e.net_position)}${row("est.completeness", e.completeness_score)}</div>
+        <h3>${t("est.rules")}</h3>` + d.estimate.rules.map((r) => `
+        <div class="card"><strong>${esc(r.title)}</strong><blockquote>${esc(r.quote)}</blockquote>
+          <div class="muted">${esc(r.source_file)} · ${esc(r.section)} · ${esc(r.effective_date)}</div>
+          <span class="badge confirm">${esc(r.status)}</span> <span class="muted">${t("banner.confirm")}</span></div>`).join("") + `
+        <h3>${t("tx.title")} (${d.transactions.length})</h3>` + d.transactions.map((x) => `
+        <div class="card"><div class="row"><strong>${esc(x.counterparty || "-")}</strong><span>${esc(x.amount)}</span></div>
+          <div class="muted">${esc(x.date)} · ${esc(x.category)} · ${esc(x.reason || "")}</div>
+          ${x.flags.map((f) => `<span class="badge warn">${esc(f)}</span>`).join("")}</div>`).join("") + `
+        <h3>${t("aud.trail")} (${d.audit_log.length})</h3><div class="card"><pre>${d.audit_log.map((a) => esc(`${a.id} ${a.timestamp} ${a.actor} ${a.action}`)).join("\n")}</pre></div>`;
+    })();
+  </script>
+</body>
+</html>
